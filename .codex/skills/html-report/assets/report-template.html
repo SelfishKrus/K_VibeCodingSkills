@@ -5,50 +5,66 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>[Report title] — Review report</title>
 <style>
-:root { color-scheme: light; --ink:#17253b; --muted:#526177; --line:#cdd6e1; --paper:#fff; --bg:#f3f6fa; --accent:#174c9d; }
+:root { color-scheme:dark; --ink:#e4e4e7; --muted:#a1a1aa; --line:#343438; --paper:#18181b; --bg:#18181b; --accent:#d4d4d8; }
 * { box-sizing:border-box; }
 body { margin:0; color:var(--ink); background:var(--bg); font:16px/1.6 system-ui,sans-serif; }
 a { color:var(--accent); text-underline-offset:3px; overflow-wrap:anywhere; }
-a:focus-visible, input:focus-visible, summary:focus-visible { outline:3px solid #ae6200; outline-offset:3px; }
+a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline:2px solid #a1a1aa; outline-offset:3px; }
 header, main, footer { max-width:1120px; margin:auto; padding:24px; }
 header { padding-top:42px; }
 h1 { font-size:clamp(1.8rem,4vw,2.8rem); line-height:1.15; margin:8px 0 16px; }
 h2 { font-size:1.4rem; margin-top:0; } h3 { font-size:1.1rem; }
 p { margin:8px 0 16px; }
 .kicker, .meta { color:var(--muted); } .kicker { font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem; }
-.notice { border-left:4px solid #ae6200; padding:12px 16px; background:#fff4de; }
+.notice { border-left:2px solid var(--line); padding:8px 14px; color:var(--muted); font-size:.9rem; }
 nav { display:flex; gap:10px 20px; flex-wrap:wrap; margin-top:24px; }
-section { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:22px; scroll-margin-top:16px; }
-.status { display:inline-block; font-size:.85rem; font-weight:700; border:1px solid currentColor; border-radius:5px; padding:2px 8px; }
-.pass { color:#155b37; background:#eaf6ee; } .fail { color:#922727; background:#fff0f0; } .pending { color:#705000; background:#fff8df; }
+section { border-top:1px solid var(--line); padding:24px 0; margin:0; scroll-margin-top:16px; }
+.status { display:inline-block; font-size:.85rem; font-weight:600; }
+.pass { color:#9ac6a6; } .fail { color:#e6a3a3; } .pending { color:#c9bd97; }
 .table-wrap { overflow-x:auto; }
 table { width:100%; border-collapse:collapse; text-align:left; }
 caption { text-align:left; color:var(--muted); padding:0 0 10px; }
 th, td { border-bottom:1px solid var(--line); padding:12px; vertical-align:top; }
-th { background:#eef3f9; } td { overflow-wrap:anywhere; }
-.compare { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-figure { margin:0; } figure img { display:block; width:100%; height:auto; border:1px solid var(--line); }
-.media-placeholder { display:grid; place-items:center; min-height:150px; padding:20px; border:2px dashed var(--line); color:var(--muted); background:var(--bg); }
+th { color:var(--muted); font-weight:600; } td { overflow-wrap:anywhere; }
+.compare { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; }
+.comparison-controls { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; border:0; padding:0; margin:0 0 16px; min-width:0; }
+.comparison-controls legend { padding:0; margin-bottom:8px; font-size:.85rem; color:var(--muted); }
+.comparison-controls label { display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:.9rem; }
+.comparison-switch { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.comparison-switch input { width:140px; padding:0; accent-color:var(--ink); }
+.comparison-current { color:var(--muted); font-size:.9rem; }
+.comparison[data-mode="switch"] .compare { grid-template-columns:minmax(0,1fr); }
+.comparison-media { aspect-ratio:16/9; display:grid; place-items:center; background:#202023; }
+.comparison-media img { width:100%; height:100%; object-fit:contain; min-height:0; }
+.comparison-media .media-placeholder { width:100%; height:100%; min-height:0; }
+.comparison figcaption strong { color:var(--ink); font-weight:600; }
+figure { margin:0; min-width:0; } figure img { display:block; width:100%; height:auto; border:1px solid var(--line); }
+.media-placeholder { display:grid; place-items:center; min-height:150px; padding:20px; border:1px dashed var(--line); color:var(--muted); background:var(--bg); }
 figcaption { padding-top:8px; color:var(--muted); }
 details { border-top:1px solid var(--line); padding:14px 0; } summary { cursor:pointer; font-weight:650; }
-pre { padding:16px; background:#f1f4f8; white-space:pre-wrap; overflow-wrap:anywhere; }
+pre { padding:16px; background:#202023; white-space:pre-wrap; overflow-wrap:anywhere; }
 code { font-family:ui-monospace,monospace; font-size:.9em; }
 dt { font-weight:650; } dd { margin:0 0 12px; overflow-wrap:anywhere; }
-input { font:inherit; border:1px solid #73839a; border-radius:5px; padding:8px 10px; width:min(100%,420px); }
+input, select { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:3px; padding:6px 8px; max-width:100%; }
+input[type="search"] { width:min(100%,420px); }
 .filter { margin:12px 0 18px; } .filter label { display:block; font-weight:650; }
 [hidden] { display:none !important; }
-@media(max-width:640px) { header, main, footer { padding:16px; } section { padding:16px; } .compare { grid-template-columns:1fr; } th,td { padding:8px; } }
+@media(max-width:640px) { header, main, footer { padding:16px; } section { padding:20px 0; } .compare { grid-template-columns:1fr; } th,td { padding:8px; } }
 @media print {
+ :root { color-scheme:light; --ink:#111; --muted:#444; --line:#ccc; --paper:#fff; --bg:#fff; --accent:#111; }
  body { background:white; color:black; font-size:10pt; }
  header, main, footer { max-width:none; padding:0; }
- nav, .filter, .screen-only { display:none !important; }
+ nav, .filter, .screen-only, .comparison-controls { display:none !important; }
  section { border:0; border-radius:0; padding:10pt 0; margin:0; }
  h2,h3,summary { break-after:avoid; } figure,tr { break-inside:avoid; }
  .table-wrap { overflow:visible; } th,td { overflow-wrap:anywhere; }
  #validation-table tbody tr[hidden] { display:table-row !important; }
  details > :not(summary) { display:block !important; }
  details::details-content { content-visibility:visible; }
- a { color:inherit; } .status { background:white; }
+ .comparison[data-mode] .compare { display:grid; grid-template-columns:1fr 1fr; }
+ .comparison .compare figure[hidden] { display:block !important; }
+ .comparison-media, pre { background:#f5f5f5; }
+ a { color:inherit; } .status { color:black; background:white; }
 }
 </style>
 </head>
@@ -91,11 +107,21 @@ input { font:inherit; border:1px solid #73839a; border-radius:5px; padding:8px 1
 <section id="evidence" aria-labelledby="evidence-title">
 <h2 id="evidence-title">Visual evidence</h2>
 <p>[Comparison purpose and shared camera, crop, scale, units, and display settings; disclose mismatches.]</p>
-<div class="compare">
-<figure><div class="media-placeholder">Before: evidence not supplied</div><figcaption>[Baseline version, source, and capture time.]</figcaption></figure>
-<figure><div class="media-placeholder">After: evidence not supplied</div><figcaption>[Candidate version, source, and capture time.]</figcaption></figure>
+<div class="comparison" data-mode="pair">
+<fieldset class="comparison-controls" hidden>
+<legend>A/B comparison</legend>
+<label>View <select data-comparison-mode><option value="pair">Side by side</option><option value="switch">Switch A/B</option></select></label>
+<div class="comparison-switch" hidden>
+<label>A <input data-comparison-slider type="range" min="0" max="1" step="1" value="0" aria-label="Choose A or B" aria-valuetext="A — Before"> B</label>
+<span class="comparison-current" role="status" aria-live="polite">A — Before</span>
 </div>
-<!-- Replace media placeholders with images using verified data URIs or packaged relative paths and descriptive alt text. -->
+</fieldset>
+<div class="compare">
+<figure data-comparison-side="0" data-label="A — Before"><div class="comparison-media"><div class="media-placeholder">A: evidence not supplied</div></div><figcaption><strong>A — Before</strong> · [Baseline version, source, and capture time.]</figcaption></figure>
+<figure data-comparison-side="1" data-label="B — After"><div class="comparison-media"><div class="media-placeholder">B: evidence not supplied</div></div><figcaption><strong>B — After</strong> · [Candidate version, source, and capture time.]</figcaption></figure>
+</div>
+</div>
+<!-- Duplicate the comparison block for independent pairs. Replace placeholders inside comparison-media with verified images and descriptive alt text. Keep A/B data-label values and captions consistent. Adjust the shared aspect-ratio to suit the source images. -->
 </section>
 <section id="validation" aria-labelledby="validation-title">
 <h2 id="validation-title">Validation</h2>
@@ -140,6 +166,29 @@ input { font:inherit; border:1px solid #73839a; border-radius:5px; padding:8px 1
   window.addEventListener('afterprint', () => {
     closedBeforePrint.forEach(detail => { detail.open = false; });
     closedBeforePrint = [];
+  });
+  document.querySelectorAll('.comparison').forEach(block => {
+    const controls = block.querySelector('.comparison-controls');
+    const mode = block.querySelector('[data-comparison-mode]');
+    const slider = block.querySelector('[data-comparison-slider]');
+    const switchControls = block.querySelector('.comparison-switch');
+    const current = block.querySelector('.comparison-current');
+    const figures = Array.from(block.querySelectorAll('[data-comparison-side]'));
+    if (!controls || !mode || !slider || !switchControls || !current || figures.length !== 2) return;
+    const update = () => {
+      const switching = mode.value === 'switch';
+      const selected = slider.value === '1' ? 1 : 0;
+      block.dataset.mode = switching ? 'switch' : 'pair';
+      switchControls.hidden = !switching;
+      figures.forEach((figure, index) => { figure.hidden = switching && index !== selected; });
+      const label = figures[selected].dataset.label || (selected ? 'B' : 'A');
+      slider.setAttribute('aria-valuetext', label);
+      current.textContent = label;
+    };
+    controls.hidden = false;
+    mode.addEventListener('change', update);
+    slider.addEventListener('input', update);
+    update();
   });
   const input = document.getElementById('validation-search');
   const table = document.getElementById('validation-table');

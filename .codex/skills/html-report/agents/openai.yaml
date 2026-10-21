@@ -1,0 +1,4 @@
+interface:
+  display_name: "HTML Report"
+  short_description: "Portable reports for developer review and debugging"
+  default_prompt: "Use $html-report to create a portable HTML report with evidence, validation results, and checkpoints appropriate to the size of the change."

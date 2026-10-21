@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Report title] — Review report</title>
+<style>
+:root { color-scheme: light; --ink:#17253b; --muted:#526177; --line:#cdd6e1; --paper:#fff; --bg:#f3f6fa; --accent:#174c9d; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--bg); font:16px/1.6 system-ui,sans-serif; }
+a { color:var(--accent); text-underline-offset:3px; overflow-wrap:anywhere; }
+a:focus-visible, input:focus-visible, summary:focus-visible { outline:3px solid #ae6200; outline-offset:3px; }
+header, main, footer { max-width:1120px; margin:auto; padding:24px; }
+header { padding-top:42px; }
+h1 { font-size:clamp(1.8rem,4vw,2.8rem); line-height:1.15; margin:8px 0 16px; }
+h2 { font-size:1.4rem; margin-top:0; } h3 { font-size:1.1rem; }
+p { margin:8px 0 16px; }
+.kicker, .meta { color:var(--muted); } .kicker { font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem; }
+.notice { border-left:4px solid #ae6200; padding:12px 16px; background:#fff4de; }
+nav { display:flex; gap:10px 20px; flex-wrap:wrap; margin-top:24px; }
+section { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:22px; scroll-margin-top:16px; }
+.status { display:inline-block; font-size:.85rem; font-weight:700; border:1px solid currentColor; border-radius:5px; padding:2px 8px; }
+.pass { color:#155b37; background:#eaf6ee; } .fail { color:#922727; background:#fff0f0; } .pending { color:#705000; background:#fff8df; }
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; text-align:left; }
+caption { text-align:left; color:var(--muted); padding:0 0 10px; }
+th, td { border-bottom:1px solid var(--line); padding:12px; vertical-align:top; }
+th { background:#eef3f9; } td { overflow-wrap:anywhere; }
+.compare { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+figure { margin:0; } figure img { display:block; width:100%; height:auto; border:1px solid var(--line); }
+.media-placeholder { display:grid; place-items:center; min-height:150px; padding:20px; border:2px dashed var(--line); color:var(--muted); background:var(--bg); }
+figcaption { padding-top:8px; color:var(--muted); }
+details { border-top:1px solid var(--line); padding:14px 0; } summary { cursor:pointer; font-weight:650; }
+pre { padding:16px; background:#f1f4f8; white-space:pre-wrap; overflow-wrap:anywhere; }
+code { font-family:ui-monospace,monospace; font-size:.9em; }
+dt { font-weight:650; } dd { margin:0 0 12px; overflow-wrap:anywhere; }
+input { font:inherit; border:1px solid #73839a; border-radius:5px; padding:8px 10px; width:min(100%,420px); }
+.filter { margin:12px 0 18px; } .filter label { display:block; font-weight:650; }
+[hidden] { display:none !important; }
+@media(max-width:640px) { header, main, footer { padding:16px; } section { padding:16px; } .compare { grid-template-columns:1fr; } th,td { padding:8px; } }
+@media print {
+ body { background:white; color:black; font-size:10pt; }
+ header, main, footer { max-width:none; padding:0; }
+ nav, .filter, .screen-only { display:none !important; }
+ section { border:0; border-radius:0; padding:10pt 0; margin:0; }
+ h2,h3,summary { break-after:avoid; } figure,tr { break-inside:avoid; }
+ .table-wrap { overflow:visible; } th,td { overflow-wrap:anywhere; }
+ #validation-table tbody tr[hidden] { display:table-row !important; }
+ details > :not(summary) { display:block !important; }
+ details::details-content { content-visibility:visible; }
+ a { color:inherit; } .status { background:white; }
+}
+</style>
+</head>
+<body>
+<header>
+<p class="kicker">Developer review report</p>
+<h1>[Report title]</h1>
+<p class="meta">[Project / scope] · Generated [date, time, timezone] · Revision [commit or version]</p>
+<p class="notice screen-only">Template: replace bracketed fields with verified evidence, remove irrelevant sections and controls, then remove this notice. Checkpoints are required for large changes and optional for small changes.</p>
+<nav aria-label="Report sections">
+<a href="#summary">Summary</a><a href="#changes">Changes</a><a href="#checkpoints">Checkpoints</a><a href="#evidence">Visual evidence</a><a href="#validation">Validation</a><a href="#debugging">Debugging</a><a href="#provenance">Provenance</a>
+</nav>
+</header>
+<main>
+<section id="summary" aria-labelledby="summary-title">
+<h2 id="summary-title">Summary</h2>
+<p><span class="status pending">Not assessed</span></p>
+<p>[Purpose and main finding, supported by the evidence below.]</p>
+<dl><dt>Outcome</dt><dd>[Observed result and its practical meaning.]</dd><dt>Open issues and limits</dt><dd>[Unresolved issues, assumptions, missing or stale evidence.]</dd></dl>
+</section>
+<section id="changes" aria-labelledby="changes-title">
+<h2 id="changes-title">Changes</h2>
+<div class="table-wrap"><table><caption>Affected components and reasons for change</caption>
+<thead><tr><th scope="col">File / component</th><th scope="col">Before → after</th><th scope="col">Reason</th></tr></thead>
+<tbody><tr><td>[Path or component]</td><td>[Behavior change]</td><td>[Why it was needed]</td></tr></tbody>
+</table></div>
+</section>
+<section id="checkpoints" aria-labelledby="checkpoints-title">
+<h2 id="checkpoints-title">Stage checkpoints</h2>
+<p class="meta">[Scope and rationale. Required for large changes; optional for small changes.]</p>
+<article>
+<h3>1. [Stage name] <span class="status pending">Not run</span></h3>
+<dl><dt>Inputs and settings</dt><dd>[Inputs, versions, and relevant parameters.]</dd>
+<dt>Intermediate output</dt><dd>[Inspectable artifact or evidence link.]</dd>
+<dt>Expected result</dt><dd>[Acceptance criteria and tolerances.]</dd>
+<dt>Actual result and check</dt><dd>[Observed result and focused unit test or lightweight check; identify missing evidence.]</dd>
+<dt>Inspect or rerun</dt><dd>[Working directory, command or UI steps, prerequisites, and expected output location.]</dd></dl>
+</article>
+</section>
+<section id="evidence" aria-labelledby="evidence-title">
+<h2 id="evidence-title">Visual evidence</h2>
+<p>[Comparison purpose and shared camera, crop, scale, units, and display settings; disclose mismatches.]</p>
+<div class="compare">
+<figure><div class="media-placeholder">Before: evidence not supplied</div><figcaption>[Baseline version, source, and capture time.]</figcaption></figure>
+<figure><div class="media-placeholder">After: evidence not supplied</div><figcaption>[Candidate version, source, and capture time.]</figcaption></figure>
+</div>
+<!-- Replace media placeholders with images using verified data URIs or packaged relative paths and descriptive alt text. -->
+</section>
+<section id="validation" aria-labelledby="validation-title">
+<h2 id="validation-title">Validation</h2>
+<p>[Coverage and untested areas. Distinguish checks of the underlying work from checks of this report.]</p>
+<div class="filter" hidden>
+<label for="validation-search">Filter validation results</label>
+<input id="validation-search" type="search" placeholder="Search check, status, or result" aria-controls="validation-table">
+<p id="validation-count" class="meta" role="status" aria-live="polite"></p>
+</div>
+<div class="table-wrap"><table id="validation-table"><caption>Expected versus actual results</caption>
+<thead><tr><th scope="col">Check</th><th scope="col">Expected</th><th scope="col">Actual / evidence</th><th scope="col">Status</th></tr></thead>
+<tbody><tr><td>[Check name and scope]</td><td>[Expected value, units, tolerance]</td><td>[Measured value or missing evidence]</td><td><span class="status pending">Not run</span></td></tr></tbody>
+</table></div>
+<p id="validation-empty" class="screen-only" hidden>No matching checks. Clear the filter to show all results.</p>
+</section>
+<section id="debugging" aria-labelledby="debugging-title">
+<h2 id="debugging-title">Debugging details</h2>
+<p>[Failure reason and impact, or state that the cause is not yet established.]</p>
+<details><summary>Reproduction steps</summary><ol><li>[Prerequisites and starting state.]</li><li>[Action or command and working directory.]</li><li>[Expected versus observed behavior.]</li></ol></details>
+<details><summary>Relevant log excerpt</summary><pre><code>[Escaped log text with enough context to interpret the failure.]</code></pre></details>
+<details><summary>Supporting files</summary><p>[Labeled relative links to packaged evidence; clearly identify machine-specific or external links.]</p></details>
+</section>
+<section id="provenance" aria-labelledby="provenance-title">
+<h2 id="provenance-title">Provenance</h2>
+<dl><dt>Source inputs</dt><dd>[Input identifiers, locations, and hashes when relevant.]</dd>
+<dt>Versions</dt><dd>[Implementation commit, tool versions, and local modifications that affect results.]</dd>
+<dt>Settings</dt><dd>[Relevant configuration and environment.]</dd>
+<dt>Evidence captured</dt><dd>[Timestamp with timezone; freshness or stale-evidence caveat.]</dd>
+<dt>Report generated</dt><dd>[Timestamp with timezone; generation does not refresh evidence.]</dd>
+<dt>Regenerate</dt><dd>[Existing generator command or reproducible steps and output location.]</dd></dl>
+</section>
+</main>
+<footer><p class="meta">[Report owner or project reference, if relevant.]</p></footer>
+<script>
+(() => {
+  // Ensure collapsed technical details are included in browser printing.
+  let closedBeforePrint = [];
+  window.addEventListener('beforeprint', () => {
+    closedBeforePrint = Array.from(document.querySelectorAll('details:not([open])'));
+    closedBeforePrint.forEach(detail => { detail.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    closedBeforePrint.forEach(detail => { detail.open = false; });
+    closedBeforePrint = [];
+  });
+  const input = document.getElementById('validation-search');
+  const table = document.getElementById('validation-table');
+  const count = document.getElementById('validation-count');
+  const empty = document.getElementById('validation-empty');
+  if (!input || !table || !count || !empty) return;
+  const rows = Array.from(table.tBodies[0]?.rows || []);
+  const filter = () => {
+    const query = input.value.trim().toLocaleLowerCase();
+    let shown = 0;
+    rows.forEach(row => {
+      row.hidden = !row.textContent.toLocaleLowerCase().includes(query);
+      if (!row.hidden) shown++;
+    });
+    count.textContent = `${shown} of ${rows.length} checks shown`;
+    empty.hidden = shown !== 0;
+  };
+  input.closest('.filter').hidden = false;
+  input.addEventListener('input', filter);
+  filter();
+})();
+</script>
+</body>
+</html>

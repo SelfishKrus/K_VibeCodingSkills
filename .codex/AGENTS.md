@@ -13,11 +13,12 @@
 
 ## Houdini node layout
 
-- Whenever creating or modifying a Houdini node network, lay out the affected nodes in dependency/cook order from top to bottom: sources and inputs above their consumers, with final outputs at the bottom. Derive placement from actual connections and dependencies, not creation order or node names; keep intentional feedback loops clearly separated and labeled.
-- Keep sequential chains vertically aligned and parallel branches in separate, consistently spaced columns, converging above their merge or consuming node. Keep logical stages together and leave clear gaps between stages.
-- Prevent overlaps between nodes, labels, network boxes, and sticky notes. Minimize wire crossings and wires passing through unrelated nodes; use reroute dots where helpful.
-- Perform the final layout after all nodes and connections are in place, including inside affected subnets. Automatic layout is only a starting point: inspect and correct its result. Preserve unrelated user layouts and do not change wiring, parameters, or behavior solely to improve appearance.
-- Before saving and reporting completion, visually inspect each affected network in the Network Editor or a screenshot and correct overlaps, unreadable spacing, and dependency-order violations. If visual inspection is unavailable, check node positions and connections programmatically and report that limitation.
+- Lay out affected nodes compactly in dependency/cook order from top to bottom, with sources above consumers and final outputs at the bottom. Derive placement from actual connections; keep intentional feedback loops distinct and labeled.
+- Use the smallest spacing that keeps node names, displayed comments, ports, and wires readable at a practical working zoom. Account for visible text and annotation bounds, not just node bodies. Increase spacing locally where needed rather than spreading out the entire network.
+- Align sequential chains vertically and keep parallel branches in nearby columns, converging close to their consuming node. Keep logical stages tightly grouped, with only modest extra gaps between stages. Avoid excessive column widths, long empty wire runs, and oversized network boxes.
+- Keep names and comments unobstructed by nodes, wires, box titles, or sticky notes. Place annotations close to the nodes they explain with enough clearance to read them. Minimize wire crossings and use reroute dots where they improve clarity without adding unnecessary space.
+- Finish layout after all nodes and connections are in place, including inside affected subnets. Treat automatic layout as a starting point and tighten excessive spacing. Preserve unrelated user layouts and do not change wiring, parameters, or behavior solely to improve appearance.
+- Before saving and reporting completion, visually inspect each affected network at a readable working zoom and as an overview. Correct overlaps, obscured names or comments, unnecessary empty space, and dependency-order violations. If visual inspection is unavailable, check positions and connections programmatically and report that text readability remains unverified.
 
 ## Local Git commits
 

@@ -20,6 +20,10 @@
 - Finish layout after all nodes and connections are in place, including inside affected subnets. Treat automatic layout as a starting point and tighten excessive spacing. Preserve unrelated user layouts and do not change wiring, parameters, or behavior solely to improve appearance.
 - Before saving and reporting completion, visually inspect each affected network at a readable working zoom and as an overview. Correct overlaps, obscured names or comments, unnecessary empty space, and dependency-order violations. If visual inspection is unavailable, check positions and connections programmatically and report that text readability remains unverified.
 
+## Houdini time dependencies
+
+- Prevent timeline scrubbing from unnecessarily recooking or rebaking branches whose outputs should be time-independent. Remove unintended time dependencies and, where appropriate, use a Time Shift with an explicit constant frame or a validated cache to isolate static work before expensive processing. Preserve intentional animation and simulation dependencies. Verify by scrubbing across frames that static work is not repeated and time-dependent outputs still update correctly; report when this cannot be verified.
+
 ## Local Git commits
 
 - After an approved task changes files or software state in a Git repository, inspect status and diffs, stage only task-specific files or separable hunks, and create a local commit before the final response.

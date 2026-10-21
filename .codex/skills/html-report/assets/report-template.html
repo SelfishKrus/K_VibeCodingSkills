@@ -30,10 +30,20 @@ th { color:var(--muted); font-weight:600; } td { overflow-wrap:anywhere; }
 .comparison-controls { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; border:0; padding:0; margin:0 0 16px; min-width:0; }
 .comparison-controls legend { padding:0; margin-bottom:8px; font-size:.85rem; color:var(--muted); }
 .comparison-controls label { display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:.9rem; }
-.comparison-switch { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
-.comparison-switch input { width:140px; padding:0; accent-color:var(--ink); }
+.comparison-reveal { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.comparison-reveal input { width:140px; padding:0; accent-color:var(--ink); }
 .comparison-current { color:var(--muted); font-size:.9rem; }
-.comparison[data-mode="switch"] .compare { grid-template-columns:minmax(0,1fr); }
+.comparison[data-mode="reveal"] .compare { position:relative; grid-template-columns:minmax(0,1fr) minmax(0,1fr); touch-action:pan-y; }
+.comparison[data-mode="reveal"] figure { display:contents; }
+.comparison[data-mode="reveal"] .comparison-media { grid-area:1 / 1 / 2 / 3; cursor:ew-resize; user-select:none; }
+.comparison[data-mode="reveal"] .comparison-media img { pointer-events:none; }
+.comparison[data-mode="reveal"] [data-comparison-side="0"] .comparison-media { z-index:2; clip-path:inset(0 calc(100% - var(--reveal, 50%)) 0 0); }
+.comparison[data-mode="reveal"] [data-comparison-side="1"] .comparison-media { z-index:1; }
+.comparison[data-mode="reveal"] figcaption { grid-row:2; }
+.comparison[data-mode="reveal"] [data-comparison-side="0"] figcaption { grid-column:1; }
+.comparison[data-mode="reveal"] [data-comparison-side="1"] figcaption { grid-column:2; }
+.comparison[data-mode="reveal"] .compare::after { content:""; grid-area:1 / 1 / 2 / 3; width:2px; margin-left:var(--reveal, 50%); transform:translateX(-1px); background:#eee; box-shadow:0 0 0 1px #222; z-index:3; pointer-events:none; }
+.comparison[data-mode="reveal"] .compare::before { content:"↔"; grid-area:1 / 1 / 2 / 3; justify-self:start; align-self:center; margin-left:var(--reveal, 50%); transform:translateX(-50%); width:28px; text-align:center; border:1px solid #aaa; border-radius:50%; color:#eee; background:#27272a; z-index:4; pointer-events:none; }
 .comparison-media { aspect-ratio:16/9; display:grid; place-items:center; background:#202023; }
 .comparison-media img { width:100%; height:100%; object-fit:contain; min-height:0; }
 .comparison-media .media-placeholder { width:100%; height:100%; min-height:0; }
@@ -62,7 +72,9 @@ input[type="search"] { width:min(100%,420px); }
  details > :not(summary) { display:block !important; }
  details::details-content { content-visibility:visible; }
  .comparison[data-mode] .compare { display:grid; grid-template-columns:1fr 1fr; }
- .comparison .compare figure[hidden] { display:block !important; }
+ .comparison[data-mode] figure { display:block; }
+ .comparison[data-mode] [data-comparison-side] .comparison-media { clip-path:none; cursor:auto; }
+ .comparison[data-mode] .compare::before, .comparison[data-mode] .compare::after { display:none; }
  .comparison-media, pre { background:#f5f5f5; }
  a { color:inherit; } .status { color:black; background:white; }
 }
@@ -110,10 +122,10 @@ input[type="search"] { width:min(100%,420px); }
 <div class="comparison" data-mode="pair">
 <fieldset class="comparison-controls" hidden>
 <legend>A/B comparison</legend>
-<label>View <select data-comparison-mode><option value="pair">Side by side</option><option value="switch">Switch A/B</option></select></label>
-<div class="comparison-switch" hidden>
-<label>A <input data-comparison-slider type="range" min="0" max="1" step="1" value="0" aria-label="Choose A or B" aria-valuetext="A — Before"> B</label>
-<span class="comparison-current" role="status" aria-live="polite">A — Before</span>
+<label>View <select data-comparison-mode><option value="pair">Side by side</option><option value="reveal">Reveal slider</option></select></label>
+<div class="comparison-reveal" hidden>
+<label>Reveal A <input data-comparison-slider type="range" min="0" max="100" step="0.1" value="50" aria-label="Percentage of image A revealed from the left" aria-valuetext="A 50%, B 50%"></label>
+<span class="comparison-current">A 50% · B 50%</span>
 </div>
 </fieldset>
 <div class="compare">
@@ -171,20 +183,51 @@ input[type="search"] { width:min(100%,420px); }
     const controls = block.querySelector('.comparison-controls');
     const mode = block.querySelector('[data-comparison-mode]');
     const slider = block.querySelector('[data-comparison-slider]');
-    const switchControls = block.querySelector('.comparison-switch');
+    const revealControls = block.querySelector('.comparison-reveal');
     const current = block.querySelector('.comparison-current');
     const figures = Array.from(block.querySelectorAll('[data-comparison-side]'));
-    if (!controls || !mode || !slider || !switchControls || !current || figures.length !== 2) return;
+    if (!controls || !mode || !slider || !revealControls || !current || figures.length !== 2) return;
+    const surface = block.querySelector('.compare');
+    const media = figures[0].querySelector('.comparison-media');
+    if (!surface || !media) return;
     const update = () => {
-      const switching = mode.value === 'switch';
-      const selected = slider.value === '1' ? 1 : 0;
-      block.dataset.mode = switching ? 'switch' : 'pair';
-      switchControls.hidden = !switching;
-      figures.forEach((figure, index) => { figure.hidden = switching && index !== selected; });
-      const label = figures[selected].dataset.label || (selected ? 'B' : 'A');
-      slider.setAttribute('aria-valuetext', label);
-      current.textContent = label;
+      const revealing = mode.value === 'reveal';
+      const amount = Math.max(0, Math.min(100, Number(slider.value)));
+      block.dataset.mode = revealing ? 'reveal' : 'pair';
+      revealControls.hidden = !revealing;
+      block.style.setProperty('--reveal', `${amount}%`);
+      slider.setAttribute('aria-valuetext', `A ${amount}%, B ${+(100 - amount).toFixed(1)}%`);
+      current.textContent = `A ${amount}% · B ${+(100 - amount).toFixed(1)}%`;
     };
+    // Drag the image divider directly; the native range provides keyboard access.
+    let activePointer = null;
+    const drag = event => {
+      const bounds = media.getBoundingClientRect();
+      if (bounds.width <= 0) return;
+      slider.value = String(Math.max(0, Math.min(100, (event.clientX - bounds.left) / bounds.width * 100)));
+      update();
+    };
+    surface.addEventListener('pointerdown', event => {
+      if (mode.value !== 'reveal' || event.button !== 0 || activePointer !== null) return;
+      const bounds = media.getBoundingClientRect();
+      if (event.clientY < bounds.top || event.clientY > bounds.bottom) return;
+      activePointer = event.pointerId;
+      surface.setPointerCapture(activePointer);
+      event.preventDefault();
+      slider.focus({preventScroll:true});
+      drag(event);
+    });
+    surface.addEventListener('pointermove', event => {
+      if (event.pointerId === activePointer) drag(event);
+    });
+    const endDrag = event => {
+      if (event.pointerId !== activePointer) return;
+      activePointer = null;
+      if (surface.hasPointerCapture(event.pointerId)) surface.releasePointerCapture(event.pointerId);
+    };
+    surface.addEventListener('pointerup', endDrag);
+    surface.addEventListener('pointercancel', endDrag);
+    surface.addEventListener('lostpointercapture', () => { activePointer = null; });
     controls.hidden = false;
     mode.addEventListener('change', update);
     slider.addEventListener('input', update);

@@ -4,6 +4,13 @@
 
 - Before answering or acting on each user request, first briefly improve the user's wording for clarity, grammar, and concision while preserving their intent and language. Present it as `[header] : [optimized sentences]`, using a short, descriptive header, then proceed with the requested task.
 
+## HTML preview defaults
+
+- When delivering or opening local `.html` or `.htm` files, default to a rendered preview inside the Codex window, unless the user explicitly requests source code or an external application.
+- Prefer `open_in_codex` with a browser target and the local file URL to show the HTML result. A source-file link alone does not satisfy the preview preference. Keep the existing preview tab when possible.
+- Apply this preference across projects and future chats. Do not change Windows file associations or open File Explorer for HTML unless explicitly requested.
+- Distinguish this agent delivery preference from the app's global link-click behavior. Do not claim that the app's default HTML link handler was changed without a supported setting and verification.
+
 ## Implementation
 
 - Make the smallest safe, localized change that fully satisfies the request. Preserve existing behavior, architecture, public APIs, data formats, workflows, and visual design unless the request requires otherwise.

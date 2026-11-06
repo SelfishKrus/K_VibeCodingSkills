@@ -18,6 +18,14 @@
 - Inspect the affected behavior and nearby conventions before editing. Review the task diff and run focused validation afterward. Explain broad or high-impact tradeoffs before proceeding.
 - For large changes, establish checkpoints at meaningful stage boundaries; checkpoints are optional for small changes. At each checkpoint, make the intermediate output easy to inspect and reproduce, define its expected behavior or acceptance criteria, and validate it with focused unit tests where appropriate or lightweight checks otherwise, so developers can review results and isolate failures. Reuse existing testing and debugging tools, and document how to inspect or rerun each checkpoint.
 
+## Houdini wiring
+
+- Prefer direct wires within SOP networks and explicit inputs/outputs between subnets or HDAs. Use layout and reroute dots to keep wires readable.
+- Use Object Merge only for external imports or documented cases where wiring is impractical. Place imports at module entries, name them IN_<source>, and reference stable OUT_<stage> nodes.
+- Reuse imported streams through wires; avoid duplicate imports and hidden geometry references when wired inputs are available.
+- Preserve and verify geometry, transforms, attributes, groups, packing, and time dependencies when rewiring.
+- Keep the main geometry flow traceable through visible wires.
+
 ## Houdini node layout
 
 - Lay out affected nodes compactly in dependency/cook order from top to bottom, with sources above consumers and final outputs at the bottom. Derive placement from actual connections; keep intentional feedback loops distinct and labeled.

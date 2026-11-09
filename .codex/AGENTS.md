@@ -4,6 +4,12 @@
 
 - Before answering or acting on each user request, first briefly improve the user's wording for clarity, grammar, and concision while preserving their intent and language. Present it as `[header] : [optimized sentences]`, using a short, descriptive header, then proceed with the requested task.
 
+## HTML report workflow
+
+- When creating, updating, regenerating, or exporting an HTML review report, read the applicable reporting skill (`html-report` or a relevant specialized skill) and discover the project's existing report generator first.
+- Reuse the project's input definitions, templates, rendering code, and validation. Make persistent changes in those sources, then regenerate the output. Preserve approved presentation, evidence, storage, and export conventions unless the requested change requires otherwise.
+- Validate required data, referenced assets, and applicable interactions through the report's intended runtime. Follow the HTML preview defaults below when delivering the result, and state any verification that could not be completed.
+
 ## HTML preview defaults
 
 - When delivering or opening local `.html` or `.htm` files, default to a rendered preview inside the Codex window, unless the user explicitly requests source code or an external application.

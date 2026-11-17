@@ -7,6 +7,10 @@ description: Generate LOD2 head prefabs in the FootballNGProduction Unity projec
 
 Run the project's existing LOD2 workflow through Unity MCP. Apply the available `unity-mcp-orchestrator` skill for connection, editor-state, and console handling. This skill creates Unity assets; creating or editing the skill itself does not authorize running the asset pipeline.
 
+## Git handling
+
+Do not stage or create local Git commits for assets generated or modified by this workflow, including corrected head meshes, head prefabs, hair attachment data, FBX import settings, and associated `.meta` files. Leave these outputs in the working tree for user review. This is a workflow-specific exception to general automatic-commit conventions; commit these assets only if the user separately and explicitly requests it. Preserve existing staged changes and Git history. Report changed asset paths and validation results, noting that generated assets were left uncommitted.
+
 ## Project and scene
 
 Default project: `D:/GalaSportsProjects/totalfootballproduction_2026_10/FootballNGProduction`. Confirm the connected Unity project's actual path before acting; use the project explicitly requested by the user when different.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Houdini Blink Comparison Report"
+  short_description: "Four-way topology reports with synchronized blink previews"
+  default_prompt: "Use $houdini-blink-comparison-report to generate a four-way HTML blink report from the latest verified results."

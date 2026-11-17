@@ -1,0 +1,4 @@
+interface:
+  display_name: "Character Three-View"
+  short_description: "Aligned front, side, and back character references"
+  default_prompt: "Use $character-three-view to turn this reference image into separate front, side, and back T-pose PNGs for 3D modeling."

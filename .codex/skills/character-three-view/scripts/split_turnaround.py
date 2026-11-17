@@ -47,7 +47,20 @@ def split_turnaround(args):
             background.paste(column, (x, 0))
 
     output_dir = args.output_dir.resolve()
-    targets = [output_dir / f"{name}.png" for name in views]
+    character_name = args.character_name
+    if character_name is not None and (
+        not character_name.strip()
+        or character_name != character_name.strip()
+        or character_name.endswith(".")
+        or any(char in '<>:"/\\|?*' or ord(char) < 32 for char in character_name)
+    ):
+        raise ValueError("Character name must be a filesystem-safe name, not a path")
+    filenames = {
+        name: f"{character_name}_{'left' if name == 'side' else name}.png"
+        if character_name is not None else f"{name}.png"
+        for name in views
+    }
+    targets = [output_dir / filenames[name] for name in views]
     manifest_path = output_dir / "split-manifest.json"
     for target in [*targets, manifest_path]:
         if target.exists():
@@ -71,7 +84,7 @@ def split_turnaround(args):
         output = background.copy()
         offset = offsets[name]
         output.paste(crop, (offset, 0))
-        path = output_dir / f"{name}.png"
+        path = output_dir / filenames[name]
         # Exclusive creation protects prior work even if another process writes it.
         with path.open("xb") as stream:
             output.save(stream, format="PNG")
@@ -99,6 +112,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sheet", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--character-name", help="Character filename prefix; the side crop is named left")
     for name in ("front", "side", "back"):
         parser.add_argument(f"--{name}", type=int, nargs=3, required=True, metavar=("LEFT", "RIGHT", "AXIS"))
     parser.add_argument("--canvas-width", type=int, help="Shared width; defaults to the largest extent plus padding")
@@ -111,7 +125,7 @@ def main():
         manifest = split_turnaround(args)
     except (ValueError, OSError, RuntimeError) as error:
         parser.exit(1, f"Error: {error}\n")
-    print(f"Saved front.png, side.png, back.png and {manifest}")
+    print(f"Saved three registered PNGs and {manifest}")
 
 
 if __name__ == "__main__":

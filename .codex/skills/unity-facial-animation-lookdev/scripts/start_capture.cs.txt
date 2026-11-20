@@ -3,7 +3,6 @@ var collectionPath = __COLLECTION__;
 var collectionGuid = __GUID__;
 var collectionHash = __HASH__;
 var expectedHeads = new string[] { __HEADS__ };
-var output = System.IO.Path.GetFullPath(__OUTPUT__);
 const string assets = "Assets/PCRenderAssets/CharacterSharedModules/MHRigLogic/Editor/";
 const string scenePath = assets + "Scene_MHRigLogic.unity";
 var comparison = System.StringComparison.OrdinalIgnoreCase;
@@ -12,8 +11,6 @@ if (!string.Equals(System.IO.Path.GetDirectoryName(Application.dataPath), projec
 if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling
     || EditorApplication.isUpdating || CharacterLookDev.LookDevCaptureRunner.IsRunning)
     throw new System.InvalidOperationException("The Unity Editor must be idle in Edit Mode.");
-if (!System.IO.Directory.Exists(output))
-    throw new System.InvalidOperationException("Create the dedicated local output directory first.");
 var sceneSetup = UnityEditor.SceneManagement.EditorSceneManager.GetSceneManagerSetup();
 for (int i = 0; i < UnityEngine.SceneManagement.SceneManager.sceneCount; i++)
 {
@@ -31,6 +28,14 @@ if (collection == null || lookSource == null || planSource == null
     || !string.Equals(AssetDatabase.AssetPathToGUID(collectionPath), collectionGuid, comparison)
     || AssetDatabase.GetAssetPath(planSource.Scene) != scenePath)
     throw new System.InvalidOperationException("Collection identity, facial validation presets or capture scene could not be verified.");
+
+var configuredOutput = planSource.OutputFolder;
+if (string.IsNullOrWhiteSpace(configuredOutput) || !System.IO.Path.IsPathFullyQualified(configuredOutput))
+    throw new System.InvalidOperationException("Set OutputFolder to an absolute directory in LookDevCapturePreset_FacialAnimValidation.asset.");
+var output = System.IO.Path.GetFullPath(configuredOutput);
+if (!System.IO.Directory.Exists(output))
+    throw new System.IO.DirectoryNotFoundException("The capture preset's OutputFolder does not exist: " + output);
+
 using (var sha = System.Security.Cryptography.SHA256.Create())
 using (var stream = System.IO.File.OpenRead(System.IO.Path.Combine(project, collectionPath)))
 {
@@ -72,7 +77,6 @@ try
     look.LoadPickedPrefabsFromCollection();
     AssetDatabase.CreateAsset(look, folder + "/LookDev.asset");
     plan.LookDevPreset = look;
-    plan.OutputFolder = output;
     AssetDatabase.CreateAsset(plan, folder + "/Capture.asset");
     AssetDatabase.SaveAssetIfDirty(look);
     AssetDatabase.SaveAssetIfDirty(plan);
@@ -88,7 +92,7 @@ try
     if (!object.ReferenceEquals(actualCollection, collection) || !System.Linq.Enumerable.SequenceEqual(picked, collection.Prefabs))
         throw new System.InvalidOperationException("Window collection or picked prefab order differs from the verified collection.");
 
-    CharacterLookDev.LookDevCaptureRunner.Start(plan, output, 0);
+    CharacterLookDev.LookDevCaptureRunner.Start(plan, headLimit: 0);
     EditorApplication.QueuePlayerLoopUpdate();
     return new {
         started = CharacterLookDev.LookDevCaptureRunner.IsRunning,

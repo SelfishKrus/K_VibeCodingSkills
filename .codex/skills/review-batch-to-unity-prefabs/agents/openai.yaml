@@ -1,0 +1,6 @@
+interface:
+  display_name: "Review Batch to Unity Prefabs"
+  short_description: "Export a review batch and generate Unity head prefabs"
+  default_prompt: "Use $review-batch-to-unity-prefabs to process review batch <batch-id> into Unity head prefabs."
+policy:
+  allow_implicit_invocation: true

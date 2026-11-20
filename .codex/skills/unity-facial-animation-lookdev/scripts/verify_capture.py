@@ -39,7 +39,8 @@ def verify(launch_file, manifest_file):
             "Manifest came from a different capture preset")
     require(normalized(manifest["SourceLookDevPreset"]) == normalized(launch["folder"] + "/LookDev.asset"),
             "Manifest came from a different LookDev preset")
-    require(manifest["SourceScene"] == launch["scene"] and manifest["DirectorName"] == launch["director"],
+    require(manifest["SourceScene"] == launch["scene"] and
+            manifest["SourceDirectorId"] == launch["director_id"],
             "The capture scene or Timeline director changed")
     require(manifest["Prefabs"] == launch["prefab_paths"], "Captured prefab order differs from the collection")
     require(len(manifest["PrefabHashes"]) == len(manifest["Prefabs"]) and

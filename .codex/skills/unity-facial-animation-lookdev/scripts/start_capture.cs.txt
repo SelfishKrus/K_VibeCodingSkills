@@ -93,6 +93,7 @@ try
     return new {
         started = CharacterLookDev.LookDevCaptureRunner.IsRunning,
         folder = folder, output = output, scene = scenePath, director = director.name,
+        director_id = GlobalObjectId.GetGlobalObjectIdSlow(director).ToString(),
         collection = collectionPath, prefab_paths = paths,
         frames = plan.CaptureFrames.ToArray(), width = plan.CaptureWidth, height = plan.CaptureHeight,
         batch_size = look.MaxPerBatch,

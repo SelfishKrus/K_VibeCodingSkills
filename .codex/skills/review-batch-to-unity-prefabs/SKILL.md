@@ -17,7 +17,7 @@ Read [workflow-details.md](references/workflow-details.md) before execution. Use
 - Prefer connected service tools. Otherwise use the existing local Toolchain API or the Review Library UI. For an API call, use the current page's control token and configured folder values. The reference lists the current endpoints.
 - Start with all approved attempts in the selected batch. The default is Approved. Manual disapproval excludes an attempt. Quality results provide review evidence and do not gate export.
 - Connect Unity MCP to the editor whose project path matches the Review Library. Open that project with its configured Unity version if necessary. Preserve unsaved work when changing scenes.
-- Record a lightweight run receipt in the task workspace with the batch ID, selected attempt IDs, head IDs, project/folder paths, collection GUID/path, export job ID, completed stages, per-head failures, and output paths. Reuse it when resuming.
+- Record a lightweight run receipt in the task workspace with the batch ID, selected attempt IDs, head IDs, project/folder paths, collection asset path/GUID/SHA-256, the ordered completed head IDs, export job ID, completed stages, per-head failures, and output paths. Reuse it when resuming.
 
 ## Execute in this order
 
@@ -30,7 +30,7 @@ Read [workflow-details.md](references/workflow-details.md) before execution. Use
 7. **Create corrected meshes.** Invoke `ApplyingHeadAssetImportSetting.CreateCorrectedHeadMeshes` on Step1. Its Inspector menu is misspelled **CreateCorrctedHeadMeshes**. Verify fresh corrected meshes and finite geometry for every processed head.
 8. **Generate prefabs.** Invoke `Step3.CreateHeadPrefabs / CreatingHeadPrefabs.CreateHeadPrefabs`. Verify each generated prefab uses the matching corrected Head mesh, valid skin bones and bind poses, and its exported facial profile.
 9. **Finish the collection and status.** Update the collection created in step 1 to reference the generated prefab assets in the saved head order. Preserve the collection GUID. On `Step4.MarkAsQualified / HighPolyAssetStatePopulator`, invoke `MarkAllNewlyAddedAsQualified` with eligibility restricted to successfully generated heads. Save and confirm those database entries are Qualified.
-10. **Validate the result.** Check neutral skinning using isolated preview instances and inspect visible output and console errors. Report pose-validation coverage separately. When facial pose validation is requested, follow the optional continuation in the reference.
+10. **Validate the result.** Check neutral skinning using isolated preview instances and inspect visible output and console errors. Report pose-validation coverage separately. For Character LookDev facial capture, continue with [unity-facial-animation-lookdev](../unity-facial-animation-lookdev/SKILL.md) using this batch's completed prefab receipt. The reference describes other pose-validation setups.
 
 ## Completion and recovery
 

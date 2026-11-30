@@ -24,6 +24,10 @@
 - Inspect the affected behavior and nearby conventions before editing. Review the task diff and run focused validation afterward. Explain broad or high-impact tradeoffs before proceeding.
 - For large changes, establish checkpoints at meaningful stage boundaries; checkpoints are optional for small changes. At each checkpoint, make the intermediate output easy to inspect and reproduce, define its expected behavior or acceptance criteria, and validate it with focused unit tests where appropriate or lightweight checks otherwise, so developers can review results and isolate failures. Reuse existing testing and debugging tools, and document how to inspect or rerun each checkpoint.
 
+## Houdini session recovery
+
+- If the active Houdini session crashes and its MCP port is unreachable, continue the work with `hython`.
+
 ## Houdini wiring
 
 - Prefer direct wires within SOP networks and explicit inputs/outputs between subnets or HDAs. Use layout and reroute dots to keep wires readable.

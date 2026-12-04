@@ -1,0 +1,35 @@
+var folder = __FOLDER__;
+if (!System.Text.RegularExpressions.Regex.IsMatch(folder, @"^Assets/Editor/FacialLookDevRun_[a-f0-9]{32}$"))
+    throw new System.InvalidOperationException("Expected the generated run folder from launch.json.");
+if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling
+    || EditorApplication.isUpdating || CharacterLookDev.LookDevCaptureRunner.IsRunning)
+    throw new System.InvalidOperationException("Wait for the runner to finish and Unity to become idle.");
+if (!AssetDatabase.IsValidFolder(folder))
+    return new { removed = false, folder = folder, already_absent = true };
+var project = System.IO.Path.GetDirectoryName(Application.dataPath);
+var absoluteFolder = System.IO.Path.GetFullPath(System.IO.Path.Combine(project, folder));
+var parent = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "Editor"));
+if (!string.Equals(System.IO.Path.GetDirectoryName(absoluteFolder), parent, System.StringComparison.OrdinalIgnoreCase)
+    || (System.IO.File.GetAttributes(absoluteFolder) & System.IO.FileAttributes.ReparsePoint) != 0)
+    throw new System.InvalidOperationException("Run folder must be a regular subfolder of Assets/Editor.");
+foreach (var entry in System.IO.Directory.EnumerateFileSystemEntries(absoluteFolder))
+{
+    var name = System.IO.Path.GetFileName(entry);
+    if (name != "Capture.asset" && name != "Capture.asset.meta" && name != "LookDev.asset" && name != "LookDev.asset.meta")
+        throw new System.InvalidOperationException("Unexpected item in the run folder: " + name);
+}
+
+const System.Reflection.BindingFlags privateInstance = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+foreach (var window in Resources.FindObjectsOfTypeAll<CharacterLookDev.CharLookDevWindow>())
+{
+    var type = window.GetType();
+    var planField = type.GetField("_capturePreset", privateInstance);
+    var lookField = type.GetField("_lookDevPreset", privateInstance);
+    if (AssetDatabase.GetAssetPath((UnityEngine.Object)planField.GetValue(window)) == folder + "/Capture.asset")
+        planField.SetValue(window, null);
+    if (AssetDatabase.GetAssetPath((UnityEngine.Object)lookField.GetValue(window)) == folder + "/LookDev.asset")
+        lookField.SetValue(window, null);
+    window.Repaint();
+}
+bool removed = AssetDatabase.MoveAssetToTrash(folder);
+return new { removed = removed, folder = folder };

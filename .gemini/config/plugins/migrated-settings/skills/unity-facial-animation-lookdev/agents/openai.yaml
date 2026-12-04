@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity Facial Animation LookDev"
+  short_description: "Capture Unity facial poses for a Review Library batch"
+  default_prompt: "Use $unity-facial-animation-lookdev to capture facial validation poses for my Review Library batch using its completed prefab collection."

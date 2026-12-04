@@ -19,3 +19,19 @@
 /.codex/skills/.system/
 
 !/.copilot/instructions/
+
+# Antigravity / Gemini rules and skills
+!/.gemini/
+/.gemini/*
+!/.gemini/GEMINI.md
+!/.gemini/config/
+/.gemini/config/*
+!/.gemini/config/rules/
+!/.gemini/config/skills/
+!/.gemini/config/plugins/
+/.gemini/config/plugins/*
+!/.gemini/config/plugins/migrated-settings/
+/.gemini/config/plugins/migrated-settings/*
+!/.gemini/config/plugins/migrated-settings/plugin.json
+!/.gemini/config/plugins/migrated-settings/rules/
+!/.gemini/config/plugins/migrated-settings/skills/

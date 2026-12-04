@@ -1,0 +1,113 @@
+var project = System.IO.Path.GetFullPath(__PROJECT__);
+var collectionPath = __COLLECTION__;
+var collectionGuid = __GUID__;
+var collectionHash = __HASH__;
+var expectedHeads = new string[] { __HEADS__ };
+const string assets = "Assets/PCRenderAssets/CharacterSharedModules/MHRigLogic/Editor/";
+const string scenePath = assets + "Scene_MHRigLogic.unity";
+var comparison = System.StringComparison.OrdinalIgnoreCase;
+if (!string.Equals(System.IO.Path.GetDirectoryName(Application.dataPath), project, comparison))
+    throw new System.InvalidOperationException("The active Unity instance does not match the Review Library project.");
+if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling
+    || EditorApplication.isUpdating || CharacterLookDev.LookDevCaptureRunner.IsRunning)
+    throw new System.InvalidOperationException("The Unity Editor must be idle in Edit Mode.");
+var sceneSetup = UnityEditor.SceneManagement.EditorSceneManager.GetSceneManagerSetup();
+for (int i = 0; i < UnityEngine.SceneManagement.SceneManager.sceneCount; i++)
+{
+    var openScene = UnityEngine.SceneManagement.SceneManager.GetSceneAt(i);
+    if (openScene.isDirty || string.IsNullOrEmpty(openScene.path))
+        throw new System.InvalidOperationException("Save open scenes before starting capture.");
+}
+if (UnityEditor.SceneManagement.PrefabStageUtility.GetCurrentPrefabStage() != null)
+    throw new System.InvalidOperationException("Exit Prefab Mode before starting capture.");
+
+var collection = AssetDatabase.LoadAssetAtPath<CharacterLookDev.HeadPrefabCollection>(collectionPath);
+var lookSource = AssetDatabase.LoadAssetAtPath<CharacterLookDev.CharLookDevPreset>(assets + "CharLookDevPreset_FacialAnimValidation.asset");
+var planSource = AssetDatabase.LoadAssetAtPath<CharacterLookDev.LookDevCapturePreset>(assets + "LookDevCapturePreset_FacialAnimValidation.asset");
+if (collection == null || lookSource == null || planSource == null
+    || !string.Equals(AssetDatabase.AssetPathToGUID(collectionPath), collectionGuid, comparison)
+    || AssetDatabase.GetAssetPath(planSource.Scene) != scenePath)
+    throw new System.InvalidOperationException("Collection identity, facial validation presets or capture scene could not be verified.");
+
+var configuredOutput = planSource.OutputFolder;
+if (string.IsNullOrWhiteSpace(configuredOutput) || !System.IO.Path.IsPathFullyQualified(configuredOutput))
+    throw new System.InvalidOperationException("Set OutputFolder to an absolute directory in LookDevCapturePreset_FacialAnimValidation.asset.");
+var output = System.IO.Path.GetFullPath(configuredOutput);
+if (!System.IO.Directory.Exists(output))
+    throw new System.IO.DirectoryNotFoundException("The capture preset's OutputFolder does not exist: " + output);
+
+using (var sha = System.Security.Cryptography.SHA256.Create())
+using (var stream = System.IO.File.OpenRead(System.IO.Path.Combine(project, collectionPath)))
+{
+    var actual = System.BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "");
+    if (!string.Equals(actual, collectionHash, comparison))
+        throw new System.InvalidOperationException("Collection bytes changed after the prefab run.");
+}
+if (expectedHeads.Length == 0 || collection.Prefabs.Count != expectedHeads.Length)
+    throw new System.InvalidOperationException("Collection size differs from the completed prefab run.");
+var paths = new string[expectedHeads.Length];
+var unique = new System.Collections.Generic.HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+for (int i = 0; i < paths.Length; i++)
+{
+    paths[i] = AssetDatabase.GetAssetPath(collection.Prefabs[i]);
+    var name = System.IO.Path.GetFileName(paths[i]);
+    if (!string.Equals(name, expectedHeads[i] + "_model_high_rigged.prefab", comparison)
+        || !unique.Add(paths[i]))
+        throw new System.InvalidOperationException("Unexpected collection prefab at index " + i + ": " + paths[i]);
+}
+
+if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().path != scenePath)
+    UnityEditor.SceneManagement.EditorSceneManager.OpenScene(scenePath, UnityEditor.SceneManagement.OpenSceneMode.Single);
+var director = planSource.ResolveDirector();
+if (director == null || director.gameObject.scene.path != scenePath || !(director.playableAsset is UnityEngine.Timeline.TimelineAsset))
+    throw new System.InvalidOperationException("The saved facial validation Timeline could not be resolved.");
+const string parent = "Assets/Editor";
+if (!AssetDatabase.IsValidFolder(parent))
+    throw new System.InvalidOperationException("Missing Unity asset folder: " + parent);
+var folderName = "FacialLookDevRun_" + System.Guid.NewGuid().ToString("N");
+var folder = parent + "/" + folderName;
+if (string.IsNullOrEmpty(AssetDatabase.CreateFolder(parent, folderName)))
+    throw new System.InvalidOperationException("Could not create the run-specific preset folder.");
+try
+{
+    var look = UnityEngine.Object.Instantiate(lookSource);
+    var plan = UnityEngine.Object.Instantiate(planSource);
+    look.Collection = collection;
+    look.PickupMode = true;
+    look.LoadPickedPrefabsFromCollection();
+    AssetDatabase.CreateAsset(look, folder + "/LookDev.asset");
+    plan.LookDevPreset = look;
+    AssetDatabase.CreateAsset(plan, folder + "/Capture.asset");
+    AssetDatabase.SaveAssetIfDirty(look);
+    AssetDatabase.SaveAssetIfDirty(plan);
+
+    CharacterLookDev.CharLookDevWindow.ShowWindow();
+    var window = EditorWindow.GetWindow<CharacterLookDev.CharLookDevWindow>();
+    if (!window.ApplyLookDevPreset(look) || !window.ApplyCapturePreset(plan))
+        throw new System.InvalidOperationException("The Character LookDev window rejected the cloned presets.");
+    const System.Reflection.BindingFlags privateInstance = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+    var actualCollection = window.GetType().GetField("_collection", privateInstance).GetValue(window);
+    var spawner = window.GetType().GetField("_spawner", privateInstance).GetValue(window);
+    var picked = (System.Collections.Generic.List<GameObject>)spawner.GetType().GetField("PickedPrefabs").GetValue(spawner);
+    if (!object.ReferenceEquals(actualCollection, collection) || !System.Linq.Enumerable.SequenceEqual(picked, collection.Prefabs))
+        throw new System.InvalidOperationException("Window collection or picked prefab order differs from the verified collection.");
+
+    CharacterLookDev.LookDevCaptureRunner.Start(plan, headLimit: 0);
+    EditorApplication.QueuePlayerLoopUpdate();
+    return new {
+        started = CharacterLookDev.LookDevCaptureRunner.IsRunning,
+        folder = folder, output = output, scene = scenePath, director = director.name,
+        director_id = GlobalObjectId.GetGlobalObjectIdSlow(director).ToString(),
+        collection = collectionPath, prefab_paths = paths,
+        frames = plan.CaptureFrames.ToArray(), width = plan.CaptureWidth, height = plan.CaptureHeight,
+        batch_size = look.MaxPerBatch,
+        scene_setup_before_open = sceneSetup
+    };
+}
+catch (System.Exception error)
+{
+    return new {
+        started = CharacterLookDev.LookDevCaptureRunner.IsRunning,
+        folder = folder, output = output, error = error.ToString()
+    };
+}

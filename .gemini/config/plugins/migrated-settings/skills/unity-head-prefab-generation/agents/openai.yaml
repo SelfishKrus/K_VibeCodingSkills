@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity Head Prefab Generation"
+  short_description: "Generate LOD2 head prefabs through the Unity pipeline"
+  default_prompt: "Use $unity-head-prefab-generation to run the LOD2 head import, corrected-mesh, and prefab generation workflow."

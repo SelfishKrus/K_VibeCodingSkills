@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Report title] — Review report</title>
+<style>
+:root { color-scheme:dark; --ink:#e4e4e7; --muted:#a1a1aa; --line:#343438; --paper:#18181b; --bg:#18181b; --accent:#d4d4d8; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--bg); font:16px/1.6 system-ui,sans-serif; }
+a { color:var(--accent); text-underline-offset:3px; overflow-wrap:anywhere; }
+a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline:2px solid #a1a1aa; outline-offset:3px; }
+header, main, footer { max-width:1120px; margin:auto; padding:24px; }
+header { padding-top:42px; }
+h1 { font-size:clamp(1.8rem,4vw,2.8rem); line-height:1.15; margin:8px 0 16px; }
+h2 { font-size:1.4rem; margin-top:0; } h3 { font-size:1.1rem; }
+p { margin:8px 0 16px; }
+.kicker, .meta { color:var(--muted); } .kicker { font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.8rem; }
+.notice { border-left:2px solid var(--line); padding:8px 14px; color:var(--muted); font-size:.9rem; }
+nav { display:flex; gap:10px 20px; flex-wrap:wrap; margin-top:24px; }
+section { border-top:1px solid var(--line); padding:24px 0; margin:0; scroll-margin-top:16px; }
+.status { display:inline-block; font-size:.85rem; font-weight:600; }
+.pass { color:#9ac6a6; } .fail { color:#e6a3a3; } .pending { color:#c9bd97; }
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; text-align:left; }
+caption { text-align:left; color:var(--muted); padding:0 0 10px; }
+th, td { border-bottom:1px solid var(--line); padding:12px; vertical-align:top; }
+th { color:var(--muted); font-weight:600; } td { overflow-wrap:anywhere; }
+.compare { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; }
+.comparison-controls { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; border:0; padding:0; margin:0 0 16px; min-width:0; }
+.comparison-controls legend { padding:0; margin-bottom:8px; font-size:.85rem; color:var(--muted); }
+.comparison-controls label { display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:.9rem; }
+.comparison-reveal { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.comparison-reveal input { width:140px; padding:0; accent-color:var(--ink); }
+.comparison-current { color:var(--muted); font-size:.9rem; }
+.comparison[data-mode="reveal"] .compare { position:relative; grid-template-columns:minmax(0,1fr) minmax(0,1fr); touch-action:pan-y; }
+.comparison[data-mode="reveal"] figure { display:contents; }
+.comparison[data-mode="reveal"] .comparison-media { grid-area:1 / 1 / 2 / 3; cursor:ew-resize; user-select:none; }
+.comparison[data-mode="reveal"] .comparison-media img { pointer-events:none; }
+.comparison[data-mode="reveal"] [data-comparison-side="0"] .comparison-media { z-index:2; clip-path:inset(0 calc(100% - var(--reveal, 50%)) 0 0); }
+.comparison[data-mode="reveal"] [data-comparison-side="1"] .comparison-media { z-index:1; }
+.comparison[data-mode="reveal"] figcaption { grid-row:2; }
+.comparison[data-mode="reveal"] [data-comparison-side="0"] figcaption { grid-column:1; }
+.comparison[data-mode="reveal"] [data-comparison-side="1"] figcaption { grid-column:2; }
+.comparison[data-mode="reveal"] .compare::after { content:""; grid-area:1 / 1 / 2 / 3; width:2px; margin-left:var(--reveal, 50%); transform:translateX(-1px); background:#eee; box-shadow:0 0 0 1px #222; z-index:3; pointer-events:none; }
+.comparison[data-mode="reveal"] .compare::before { content:"↔"; grid-area:1 / 1 / 2 / 3; justify-self:start; align-self:center; margin-left:var(--reveal, 50%); transform:translateX(-50%); width:28px; text-align:center; border:1px solid #aaa; border-radius:50%; color:#eee; background:#27272a; z-index:4; pointer-events:none; }
+.comparison-media { aspect-ratio:16/9; display:grid; place-items:center; background:#202023; }
+.comparison-media img { width:100%; height:100%; object-fit:contain; min-height:0; }
+.comparison-media .media-placeholder { width:100%; height:100%; min-height:0; }
+.comparison figcaption strong { color:var(--ink); font-weight:600; }
+figure { margin:0; min-width:0; } figure img { display:block; width:100%; height:auto; border:1px solid var(--line); }
+.media-placeholder { display:grid; place-items:center; min-height:150px; padding:20px; border:1px dashed var(--line); color:var(--muted); background:var(--bg); }
+figcaption { padding-top:8px; color:var(--muted); }
+details { border-top:1px solid var(--line); padding:14px 0; } summary { cursor:pointer; font-weight:650; }
+pre { padding:16px; background:#202023; white-space:pre-wrap; overflow-wrap:anywhere; }
+code { font-family:ui-monospace,monospace; font-size:.9em; }
+dt { font-weight:650; } dd { margin:0 0 12px; overflow-wrap:anywhere; }
+input, select { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:3px; padding:6px 8px; max-width:100%; }
+input[type="search"] { width:min(100%,420px); }
+.filter { margin:12px 0 18px; } .filter label { display:block; font-weight:650; }
+[hidden] { display:none !important; }
+@media(max-width:640px) { header, main, footer { padding:16px; } section { padding:20px 0; } .compare { grid-template-columns:1fr; } th,td { padding:8px; } }
+@media print {
+ :root { color-scheme:light; --ink:#111; --muted:#444; --line:#ccc; --paper:#fff; --bg:#fff; --accent:#111; }
+ body { background:white; color:black; font-size:10pt; }
+ header, main, footer { max-width:none; padding:0; }
+ nav, .filter, .screen-only, .comparison-controls { display:none !important; }
+ section { border:0; border-radius:0; padding:10pt 0; margin:0; }
+ h2,h3,summary { break-after:avoid; } figure,tr { break-inside:avoid; }
+ .table-wrap { overflow:visible; } th,td { overflow-wrap:anywhere; }
+ #validation-table tbody tr[hidden] { display:table-row !important; }
+ details > :not(summary) { display:block !important; }
+ details::details-content { content-visibility:visible; }
+ .comparison[data-mode] .compare { display:grid; grid-template-columns:1fr 1fr; }
+ .comparison[data-mode] figure { display:block; }
+ .comparison[data-mode] [data-comparison-side] .comparison-media { clip-path:none; cursor:auto; }
+ .comparison[data-mode] .compare::before, .comparison[data-mode] .compare::after { display:none; }
+ .comparison-media, pre { background:#f5f5f5; }
+ a { color:inherit; } .status { color:black; background:white; }
+}
+</style>
+</head>
+<body>
+<header>
+<p class="kicker">Developer review report</p>
+<h1>[Report title]</h1>
+<p class="meta">[Project / scope] · Generated [date, time, timezone] · Revision [commit or version]</p>
+<p class="notice screen-only">Template: replace bracketed fields with verified evidence, remove irrelevant sections and controls, then remove this notice. Checkpoints are required for large changes and optional for small changes.</p>
+<nav aria-label="Report sections">
+<a href="#summary">Summary</a><a href="#changes">Changes</a><a href="#checkpoints">Checkpoints</a><a href="#evidence">Visual evidence</a><a href="#validation">Validation</a><a href="#debugging">Debugging</a><a href="#provenance">Provenance</a>
+</nav>
+</header>
+<main>
+<section id="summary" aria-labelledby="summary-title">
+<h2 id="summary-title">Summary</h2>
+<p><span class="status pending">Not assessed</span></p>
+<p>[Purpose and main finding, supported by the evidence below.]</p>
+<dl><dt>Outcome</dt><dd>[Observed result and its practical meaning.]</dd><dt>Open issues and limits</dt><dd>[Unresolved issues, assumptions, missing or stale evidence.]</dd></dl>
+</section>
+<section id="changes" aria-labelledby="changes-title">
+<h2 id="changes-title">Changes</h2>
+<div class="table-wrap"><table><caption>Affected components and reasons for change</caption>
+<thead><tr><th scope="col">File / component</th><th scope="col">Before → after</th><th scope="col">Reason</th></tr></thead>
+<tbody><tr><td>[Path or component]</td><td>[Behavior change]</td><td>[Why it was needed]</td></tr></tbody>
+</table></div>
+</section>
+<section id="checkpoints" aria-labelledby="checkpoints-title">
+<h2 id="checkpoints-title">Stage checkpoints</h2>
+<p class="meta">[Scope and rationale. Required for large changes; optional for small changes.]</p>
+<article>
+<h3>1. [Stage name] <span class="status pending">Not run</span></h3>
+<dl><dt>Inputs and settings</dt><dd>[Inputs, versions, and relevant parameters.]</dd>
+<dt>Intermediate output</dt><dd>[Inspectable artifact or evidence link.]</dd>
+<dt>Expected result</dt><dd>[Acceptance criteria and tolerances.]</dd>
+<dt>Actual result and check</dt><dd>[Observed result and focused unit test or lightweight check; identify missing evidence.]</dd>
+<dt>Inspect or rerun</dt><dd>[Working directory, command or UI steps, prerequisites, and expected output location.]</dd></dl>
+</article>
+</section>
+<section id="evidence" aria-labelledby="evidence-title">
+<h2 id="evidence-title">Visual evidence</h2>
+<p>[Comparison purpose and shared camera, crop, scale, units, and display settings; disclose mismatches.]</p>
+<div class="comparison" data-mode="pair">
+<fieldset class="comparison-controls" hidden>
+<legend>A/B comparison</legend>
+<label>View <select data-comparison-mode><option value="pair">Side by side</option><option value="reveal">Reveal slider</option></select></label>
+<div class="comparison-reveal" hidden>
+<label>Reveal A <input data-comparison-slider type="range" min="0" max="100" step="0.1" value="50" aria-label="Percentage of image A revealed from the left" aria-valuetext="A 50%, B 50%"></label>
+<span class="comparison-current">A 50% · B 50%</span>
+</div>
+</fieldset>
+<div class="compare">
+<figure data-comparison-side="0" data-label="A — Before"><div class="comparison-media"><div class="media-placeholder">A: evidence not supplied</div></div><figcaption><strong>A — Before</strong> · [Baseline version, source, and capture time.]</figcaption></figure>
+<figure data-comparison-side="1" data-label="B — After"><div class="comparison-media"><div class="media-placeholder">B: evidence not supplied</div></div><figcaption><strong>B — After</strong> · [Candidate version, source, and capture time.]</figcaption></figure>
+</div>
+</div>
+<!-- Duplicate the comparison block for independent pairs. Replace placeholders inside comparison-media with verified images and descriptive alt text. Keep A/B data-label values and captions consistent. Adjust the shared aspect-ratio to suit the source images. -->
+</section>
+<section id="validation" aria-labelledby="validation-title">
+<h2 id="validation-title">Validation</h2>
+<p>[Coverage and untested areas. Distinguish checks of the underlying work from checks of this report.]</p>
+<div class="filter" hidden>
+<label for="validation-search">Filter validation results</label>
+<input id="validation-search" type="search" placeholder="Search check, status, or result" aria-controls="validation-table">
+<p id="validation-count" class="meta" role="status" aria-live="polite"></p>
+</div>
+<div class="table-wrap"><table id="validation-table"><caption>Expected versus actual results</caption>
+<thead><tr><th scope="col">Check</th><th scope="col">Expected</th><th scope="col">Actual / evidence</th><th scope="col">Status</th></tr></thead>
+<tbody><tr><td>[Check name and scope]</td><td>[Expected value, units, tolerance]</td><td>[Measured value or missing evidence]</td><td><span class="status pending">Not run</span></td></tr></tbody>
+</table></div>
+<p id="validation-empty" class="screen-only" hidden>No matching checks. Clear the filter to show all results.</p>
+</section>
+<section id="debugging" aria-labelledby="debugging-title">
+<h2 id="debugging-title">Debugging details</h2>
+<p>[Failure reason and impact, or state that the cause is not yet established.]</p>
+<details><summary>Reproduction steps</summary><ol><li>[Prerequisites and starting state.]</li><li>[Action or command and working directory.]</li><li>[Expected versus observed behavior.]</li></ol></details>
+<details><summary>Relevant log excerpt</summary><pre><code>[Escaped log text with enough context to interpret the failure.]</code></pre></details>
+<details><summary>Supporting files</summary><p>[Embed required supporting evidence in this HTML; optional reference links must clearly identify machine-specific or external destinations.]</p></details>
+</section>
+<section id="provenance" aria-labelledby="provenance-title">
+<h2 id="provenance-title">Provenance</h2>
+<dl><dt>Source inputs</dt><dd>[Input identifiers, locations, and hashes when relevant.]</dd>
+<dt>Versions</dt><dd>[Implementation commit, tool versions, and local modifications that affect results.]</dd>
+<dt>Settings</dt><dd>[Relevant configuration and environment.]</dd>
+<dt>Evidence captured</dt><dd>[Timestamp with timezone; freshness or stale-evidence caveat.]</dd>
+<dt>Report generated</dt><dd>[Timestamp with timezone; generation does not refresh evidence.]</dd>
+<dt>Regenerate</dt><dd>[Existing generator command or reproducible steps and output location.]</dd></dl>
+</section>
+</main>
+<footer><p class="meta">[Report owner or project reference, if relevant.]</p></footer>
+<script>
+(() => {
+  // Ensure collapsed technical details are included in browser printing.
+  let closedBeforePrint = [];
+  window.addEventListener('beforeprint', () => {
+    closedBeforePrint = Array.from(document.querySelectorAll('details:not([open])'));
+    closedBeforePrint.forEach(detail => { detail.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    closedBeforePrint.forEach(detail => { detail.open = false; });
+    closedBeforePrint = [];
+  });
+  document.querySelectorAll('.comparison').forEach(block => {
+    const controls = block.querySelector('.comparison-controls');
+    const mode = block.querySelector('[data-comparison-mode]');
+    const slider = block.querySelector('[data-comparison-slider]');
+    const revealControls = block.querySelector('.comparison-reveal');
+    const current = block.querySelector('.comparison-current');
+    const figures = Array.from(block.querySelectorAll('[data-comparison-side]'));
+    if (!controls || !mode || !slider || !revealControls || !current || figures.length !== 2) return;
+    const surface = block.querySelector('.compare');
+    const media = figures[0].querySelector('.comparison-media');
+    if (!surface || !media) return;
+    const update = () => {
+      const revealing = mode.value === 'reveal';
+      const amount = Math.max(0, Math.min(100, Number(slider.value)));
+      block.dataset.mode = revealing ? 'reveal' : 'pair';
+      revealControls.hidden = !revealing;
+      block.style.setProperty('--reveal', `${amount}%`);
+      slider.setAttribute('aria-valuetext', `A ${amount}%, B ${+(100 - amount).toFixed(1)}%`);
+      current.textContent = `A ${amount}% · B ${+(100 - amount).toFixed(1)}%`;
+    };
+    // Drag the image divider directly; the native range provides keyboard access.
+    let activePointer = null;
+    const drag = event => {
+      const bounds = media.getBoundingClientRect();
+      if (bounds.width <= 0) return;
+      slider.value = String(Math.max(0, Math.min(100, (event.clientX - bounds.left) / bounds.width * 100)));
+      update();
+    };
+    surface.addEventListener('pointerdown', event => {
+      if (mode.value !== 'reveal' || event.button !== 0 || activePointer !== null) return;
+      const bounds = media.getBoundingClientRect();
+      if (event.clientY < bounds.top || event.clientY > bounds.bottom) return;
+      activePointer = event.pointerId;
+      surface.setPointerCapture(activePointer);
+      event.preventDefault();
+      slider.focus({preventScroll:true});
+      drag(event);
+    });
+    surface.addEventListener('pointermove', event => {
+      if (event.pointerId === activePointer) drag(event);
+    });
+    const endDrag = event => {
+      if (event.pointerId !== activePointer) return;
+      activePointer = null;
+      if (surface.hasPointerCapture(event.pointerId)) surface.releasePointerCapture(event.pointerId);
+    };
+    surface.addEventListener('pointerup', endDrag);
+    surface.addEventListener('pointercancel', endDrag);
+    surface.addEventListener('lostpointercapture', () => { activePointer = null; });
+    controls.hidden = false;
+    mode.addEventListener('change', update);
+    slider.addEventListener('input', update);
+    update();
+  });
+  const input = document.getElementById('validation-search');
+  const table = document.getElementById('validation-table');
+  const count = document.getElementById('validation-count');
+  const empty = document.getElementById('validation-empty');
+  if (!input || !table || !count || !empty) return;
+  const rows = Array.from(table.tBodies[0]?.rows || []);
+  const filter = () => {
+    const query = input.value.trim().toLocaleLowerCase();
+    let shown = 0;
+    rows.forEach(row => {
+      row.hidden = !row.textContent.toLocaleLowerCase().includes(query);
+      if (!row.hidden) shown++;
+    });
+    count.textContent = `${shown} of ${rows.length} checks shown`;
+    empty.hidden = shown !== 0;
+  };
+  input.closest('.filter').hidden = false;
+  input.addEventListener('input', filter);
+  filter();
+})();
+</script>
+</body>
+</html>

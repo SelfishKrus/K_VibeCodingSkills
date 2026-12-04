@@ -1,0 +1,65 @@
+<style>
+.blink-viewer{margin:24px 0}.blink-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px;background:#1b2a35;border-radius:10px}.blink-controls label{display:flex;align-items:center;gap:8px}.blink-controls select,.blink-controls button{font:inherit;color:inherit;background:#243c4e;border:1px solid #526d81;border-radius:6px;padding:7px;margin:0}.blink-controls input[type=checkbox]{width:auto;margin:0}.blink-controls input[type=range]{width:min(320px,55vw);padding:0;margin:0;accent-color:#83d0ff}.blink-controls :disabled{opacity:.45}.blink-samples{color:#bbcad5;font-size:14px}.blink-scroll{overflow-x:auto;padding:4px 0 12px}.blink-row{display:grid;grid-template-columns:repeat(2,minmax(320px,1fr));gap:14px;min-width:654px;align-items:start}.blink-card{min-width:0;background:#1b2a35;border:1px solid #344c5e;border-radius:10px;padding:12px}.blink-card h3{font-size:17px;margin:0 0 10px}.blink-card img{display:block;width:100%;aspect-ratio:20/7;object-fit:contain;background:#101820}.blink-card p{font-size:14px;margin:10px 0 0;min-height:42px}.blink-card .blink-error{color:#ffb8a4;min-height:130px}.blink-row-title{font-size:18px;margin:20px 0 10px}.blink-scroll:focus-visible{outline:2px solid #83d0ff}.blink-stage-note{color:#bbcad5}
+</style>
+<section class="blink-viewer" aria-label="Synchronized four-way blink comparison">
+<h2>Compare the four configurations</h2>
+<div class="blink-controls">
+<label>Head <select id="head" aria-label="Head"></select></label>
+<label>Stage <select id="stage" aria-label="Stage"><option value="runtime">Native skinned result</option><option value="target">Final fitting target</option><option value="nls">Main NLS result</option></select></label>
+<label>Pose <select id="pose" aria-label="Pose"></select></label>
+<label><input id="previous" type="checkbox">Show previous results</label>
+<label>Blink <input id="blink" aria-label="Blink closure" type="range" min="0" max="4" step="1" value="4" list="blink-ticks"></label>
+<datalist id="blink-ticks"><option value="0" label="Open"></option><option value="1" label="¼ closed"></option><option value="2" label="½ closed"></option><option value="3" label="¾ closed"></option><option value="4" label="Fully closed"></option></datalist>
+<output id="amount" for="blink" aria-live="polite">Fully closed · 100%</output>
+<button id="play" type="button" aria-label="Play sampled blink" aria-pressed="false">Play blink</button>
+</div>
+<p class="blink-samples">Five captured blink samples: open → ¼ closed → ½ closed → ¾ closed → fully closed. All four panels share the same controls. Scroll horizontally on a narrow screen.</p>
+<p id="stage-note" class="blink-stage-note"></p>
+<div class="blink-scroll" tabindex="0" role="region" aria-label="UV Match and CV Topo columns with hybrid off and on rows"><div id="grid"></div></div>
+</section>
+<script>
+const DATA=__BLINK_DATA__;
+const LABELS=__BLINK_LABELS__;
+const ORDER=['uv_off','candidate','uv_on','cv_on'];
+const BLINK_POSES=['open','quarter','half','three_quarter','closed'];
+const BLINK_NAMES=['Open · 0%','¼ closed · 25%','½ closed · 50%','¾ closed · 75%','Fully closed · 100%'];
+const POSE_NAMES={open:'Open',quarter:'¼ closed',half:'½ closed',three_quarter:'¾ closed',closed:'Fully closed',left_only:'Left eye only',right_only:'Right eye only',gaze_open:'Gaze · open',gaze_closed:'Gaze · closed','closed_yaw-15':'Full blink · view −15°',closed_yaw15:'Full blink · view +15°'};
+const head=document.getElementById('head'),pose=document.getElementById('pose'),stage=document.getElementById('stage'),slider=document.getElementById('blink'),previous=document.getElementById('previous'),play=document.getElementById('play');
+let timer=null,direction=-1;
+function node(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;}
+for(const k of Object.keys(DATA).sort()){const o=node('option',k.replace(/_model_high_rigged$/,''));o.value=k;head.append(o);}
+const available=new Set(BLINK_POSES);
+for(const variants of Object.values(DATA))for(const d of Object.values(variants))for(const k of Object.keys(d.after||{}))available.add(k);
+for(const [k,label] of Object.entries(POSE_NAMES)){if(available.has(k)){const o=node('option',label);o.value=k;pose.append(o);}}
+pose.value='closed';
+function stop(){if(timer!==null)clearInterval(timer);timer=null;play.textContent='Play blink';play.setAttribute('aria-pressed','false');}
+function metricText(d,state,p){const m=d.metrics?.[state]?.[p];if(!m)return '';const items=[];if(Number.isFinite(m.opening_mm))items.push('Opening '+m.opening_mm.toFixed(3)+' mm');if(Number.isFinite(m.lower_3d_mm))items.push('Lower-lid 3D motion '+m.lower_3d_mm.toFixed(3)+' mm');return items.join(' · ');}
+function row(state,title){
+ const wrapper=node('section');wrapper.dataset.state=state;wrapper.append(node('h3',title));wrapper.children[0].className='blink-row-title';
+ const panels=node('div');panels.className='blink-row';
+ for(const v of ORDER){
+  const d=DATA[head.value]?.[v],card=node('article');card.className='blink-card';card.dataset.variant=v;card.append(node('h3',LABELS[v]||v));
+  const src=stage.value==='runtime'?d?.[state]?.[pose.value]:d?.[stage.value];
+  if(!d||d.error||!src){const message=node('p',d?.error||'No captured result for this stage or pose.');message.className='blink-error';card.append(message);}
+  else{const im=node('img');im.src=src;im.alt=head.value+' · '+(LABELS[v]||v)+' · '+title+' · '+(stage.value==='runtime'?(POSE_NAMES[pose.value]||pose.value):'full blink');card.append(im);card.append(node('p',stage.value==='runtime'?metricText(d,state,pose.value):'Static full-blink reference.'));}
+  panels.append(card);
+ }
+ wrapper.append(panels);return wrapper;
+}
+function draw(){
+ const runtime=stage.value==='runtime',i=BLINK_POSES.indexOf(pose.value);
+ pose.disabled=slider.disabled=play.disabled=previous.disabled=!runtime;
+ if(runtime&&i>=0)slider.value=String(i);
+ document.getElementById('amount').textContent=runtime?(i>=0?BLINK_NAMES[i]:'Special pose'):'Static full blink';
+ slider.setAttribute('aria-valuetext',runtime&&i>=0?BLINK_NAMES[i]:'Static or special pose');
+ document.getElementById('stage-note').textContent=runtime?'UV Match is on the left; CV Topo is on the right. Hybrid off is above hybrid on. Enable previous results for a matching comparison block below.':stage.value==='target'?'Final smoothed fitting target at full closure; this is not a runtime joint result.':'Immediately after main NLS fitting, before later refinements; full closure only.';
+ const grid=document.getElementById('grid');grid.replaceChildren();
+ grid.append(row('after',runtime?'Current · '+(POSE_NAMES[pose.value]||pose.value):stage.value==='target'?'Final fitting target · full blink':'Main NLS result · full blink'));
+ if(runtime&&previous.checked)grid.append(row('before','Previous · '+(POSE_NAMES[pose.value]||pose.value)));
+}
+head.onchange=()=>{stop();draw();};pose.onchange=()=>{stop();draw();};stage.onchange=()=>{stop();draw();};previous.onchange=draw;
+slider.oninput=()=>{stop();pose.value=BLINK_POSES[Number(slider.value)];draw();};
+play.onclick=()=>{if(timer!==null){stop();return;}if(stage.value!=='runtime')return;if(!BLINK_POSES.includes(pose.value)){pose.value='open';slider.value='0';}direction=Number(slider.value)>=4?-1:1;play.textContent='Pause';play.setAttribute('aria-pressed','true');draw();timer=setInterval(()=>{let i=Number(slider.value);if(i===4)direction=-1;if(i===0)direction=1;i+=direction;slider.value=String(i);pose.value=BLINK_POSES[i];draw();},450);};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+draw();
+</script>

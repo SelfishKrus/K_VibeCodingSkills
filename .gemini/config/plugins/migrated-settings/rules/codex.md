@@ -1,0 +1,62 @@
+---
+trigger: always_on
+---
+
+# Global working agreements
+
+## Writing assistance
+
+- Before answering or acting on each user request, first briefly improve the user's wording for clarity, grammar, and concision while preserving their intent and language. Present it as `[header] : [optimized sentences]`, using a short, descriptive header, then proceed with the requested task.
+
+## HTML report workflow
+
+- When creating, updating, regenerating, or exporting an HTML review report, read the applicable reporting skill (`html-report` or a relevant specialized skill) and discover the project's existing report generator first.
+- Reuse the project's input definitions, templates, rendering code, and validation. Make persistent changes in those sources, then regenerate the output. Preserve approved presentation, evidence, storage, and export conventions unless the requested change requires otherwise.
+- Validate required data, referenced assets, and applicable interactions through the report's intended runtime, and state any verification that could not be completed.
+
+## Implementation
+
+- Make the smallest safe, localized change that fully satisfies the request. Preserve existing behavior, architecture, public APIs, data formats, workflows, and visual design unless the request requires otherwise.
+- Reuse existing patterns before adding abstractions, dependencies, files, or configuration. Avoid unrelated refactoring, cleanup, renaming, formatting, optimization, and speculative extensibility.
+- Inspect the affected behavior and nearby conventions before editing. Review the task diff and run focused validation afterward. Explain broad or high-impact tradeoffs before proceeding.
+- For large changes, establish checkpoints at meaningful stage boundaries; checkpoints are optional for small changes. At each checkpoint, make the intermediate output easy to inspect and reproduce, define its expected behavior or acceptance criteria, and validate it with focused unit tests where appropriate or lightweight checks otherwise, so developers can review results and isolate failures. Reuse existing testing and debugging tools, and document how to inspect or rerun each checkpoint.
+
+## Houdini session recovery
+
+- If the active Houdini session crashes and its MCP port is unreachable, continue the work with `hython`.
+
+## Houdini wiring
+
+- Prefer direct wires within SOP networks and explicit inputs/outputs between subnets or HDAs. Use layout and reroute dots to keep wires readable.
+- Use Object Merge only for external imports or documented cases where wiring is impractical. Place imports at module entries, name them IN_<source>, and reference stable OUT_<stage> nodes.
+- Reuse imported streams through wires; avoid duplicate imports and hidden geometry references when wired inputs are available.
+- Preserve and verify geometry, transforms, attributes, groups, packing, and time dependencies when rewiring.
+- Keep the main geometry flow traceable through visible wires.
+
+## Houdini node layout
+
+- Lay out affected nodes compactly in dependency/cook order from top to bottom, with sources above consumers and final outputs at the bottom. Derive placement from actual connections; keep intentional feedback loops distinct and labeled.
+- Use the smallest spacing that keeps node names, displayed comments, ports, and wires readable at a practical working zoom. Account for visible text and annotation bounds, not just node bodies. Increase spacing locally where needed rather than spreading out the entire network.
+- Align sequential chains vertically and keep parallel branches in nearby columns, converging close to their consuming node. Keep logical stages tightly grouped, with only modest extra gaps between stages. Avoid excessive column widths, long empty wire runs, and oversized network boxes.
+- Keep network boxes in the same Houdini network visually separate, with a small gap between their outer bounds. Recheck box boundaries after the final layout and resizing.
+- Keep names and comments unobstructed by nodes, wires, box titles, or sticky notes. Place annotations close to the nodes they explain with enough clearance to read them. Minimize wire crossings and use reroute dots where they improve clarity without adding unnecessary space.
+- Finish layout after all nodes and connections are in place, including inside affected subnets. Treat automatic layout as a starting point and tighten excessive spacing. Preserve unrelated user layouts and do not change wiring, parameters, or behavior solely to improve appearance.
+- Before saving and reporting completion, visually inspect each affected network at a readable working zoom and as an overview. Correct overlaps, obscured names or comments, unnecessary empty space, and dependency-order violations. If visual inspection is unavailable, check positions and connections programmatically and report that text readability remains unverified.
+
+## Houdini time dependencies
+
+- Prevent timeline scrubbing from unnecessarily recooking or rebaking branches whose outputs should be time-independent. Remove unintended time dependencies and, where appropriate, use a Time Shift with an explicit constant frame or a validated cache to isolate static work before expensive processing. Preserve intentional animation and simulation dependencies. Verify by scrubbing across frames that static work is not repeated and time-dependent outputs still update correctly; report when this cannot be verified.
+
+## Local Git commits
+
+- After an approved task changes files or software state in a Git repository, inspect status and diffs, stage only task-specific files or separable hunks, and create a local commit before the final response.
+- Do not commit test files to Git.
+- Use a concise subject in the form `[prefix] summary`, with an appropriate prefix such as `feat`, `fix`, `asset`, `config`, `refactor`, `test`, `chore` or `docs`. Never push, publish, or open a pull request without separate approval.
+- If a changed file cannot be separated safely from unrelated or user-authored edits, exclude it and report the commit as incomplete or skipped. Apply the `houdini-workflow` skill's binary exception when it governs the task.
+- Do not create empty commits. Report when no task-specific changes exist or Git or hooks prevent the commit.
+
+## Final reporting
+
+- After completing each task, explain the causes of the issue or the reason for the work, and describe how you resolved it or completed the task.
+- End every completed task with a `Changed files` section listing each added, modified, renamed, or deleted path and its purpose. Write `Changed files: none` when applicable.
+- When files changed, finish with `Local Git commit: <short-hash> — <result>; files: <paths>` and, on the final line, `Commit message: [prefix] summary`.

@@ -24,6 +24,13 @@
 - Inspect the affected behavior and nearby conventions before editing. Review the task diff and run focused validation afterward. Explain broad or high-impact tradeoffs before proceeding.
 - For large changes, establish checkpoints at meaningful stage boundaries; checkpoints are optional for small changes. At each checkpoint, make the intermediate output easy to inspect and reproduce, define its expected behavior or acceptance criteria, and validate it with focused unit tests where appropriate or lightweight checks otherwise, so developers can review results and isolate failures. Reuse existing testing and debugging tools, and document how to inspect or rerun each checkpoint.
 
+## Root-cause and upstream fixes
+
+- Trace every defect to its authoritative source—the earliest stage, producer, or definition that owns the broken data, state, or contract—and fix it there rather than compensating in downstream consumers. Upstream ownership takes precedence over minimizing local diff size or staying within the layer where the symptom appears.
+- Do not mask, silently repair, recompute, or override malformed upstream outputs in downstream stages, initialization paths, or consumers. Where boundary checks are needed, validate and fail fast with clear diagnostics instead of silently patching invalid inputs.
+- Never patch generated outputs, derived artifacts, or consumer layers to work around defects in their upstream sources, generators, schemas, or configurations; fix the source and regenerate or rebuild.
+- If the authoritative upstream source is inaccessible, immutable (such as a third-party dependency), or outside the current tool or task scope, stop, report the upstream root cause, and ask before proceeding rather than inventing a downstream workaround. Implement a downstream workaround only with explicit approval, isolate it at the earliest possible boundary, emit a clear diagnostic, and document why the upstream fix is blocked and when the workaround can be removed.
+
 ## Houdini session recovery
 
 - If the active Houdini session crashes and its MCP port is unreachable, continue the work with `hython`.

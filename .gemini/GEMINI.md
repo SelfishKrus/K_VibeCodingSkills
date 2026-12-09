@@ -1,7 +1,3 @@
----
-trigger: always_on
----
-
 # Global working agreements
 
 ## Writing assistance

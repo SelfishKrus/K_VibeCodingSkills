@@ -54,7 +54,7 @@
 
 - After an approved task changes files or software state in a Git repository, inspect status and diffs, stage only task-specific files or separable hunks, and create a local commit before the final response.
 - Do not commit test files to Git.
-- Use a concise subject in the form `[prefix] summary`, with an appropriate prefix such as `feat`, `fix`, `asset`, `config`, `refactor`, `test`, `chore` or `docs`. Never push, publish, or open a pull request without separate approval.
+- Use a concise subject in the form `[{type}] {sub-title} - {message}` (for example, `[feat] modular clothing - ...` or `[fix] cloth dynamics - ...`), with an appropriate `{type}` such as `feat`, `fix`, `asset`, `config`, `refactor`, `test`, `chore` or `docs`. Set `{sub-title}` to the owning system, feature, or module so reviewers can quickly grasp where the changes belong; it is not strictly bound to the modified script or library scope when cross-module compatibility changes serve another feature (for example, updating cloth dynamics scripts to reference a new modular mesh still uses the `modular clothing` subtitle). Never push, publish, or open a pull request without separate approval.
 - If a changed file cannot be separated safely from unrelated or user-authored edits, exclude it and report the commit as incomplete or skipped. Apply the `houdini-workflow` skill's binary exception when it governs the task.
 - Do not create empty commits. Report when no task-specific changes exist or Git or hooks prevent the commit.
 
@@ -62,4 +62,4 @@
 
 - After completing each task, explain the causes of the issue or the reason for the work, and describe how you resolved it or completed the task.
 - End every completed task with a `Changed files` section listing each added, modified, renamed, or deleted path and its purpose. Write `Changed files: none` when applicable.
-- When files changed, finish with `Local Git commit: <short-hash> — <result>; files: <paths>` and, on the final line, `Commit message: [prefix] summary`.
+- When files changed, finish with `Local Git commit: <short-hash> — <result>; files: <paths>` and, on the final line, `Commit message: [{type}] {sub-title} - {message}`.

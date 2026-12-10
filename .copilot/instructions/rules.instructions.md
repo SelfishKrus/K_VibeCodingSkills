@@ -23,7 +23,8 @@ applyTo: "**"
 
 - Commit Message After Code Changes
   - After every turn where you modify code or project files, end your final response with exactly one single-sentence commit message.
-  - Put it on its own final line in this format: `Commit message: [prefix] ...`
-  - Choose an appropriate prefix such as `[feat]`, `[fix]`, `[asset]`, `[config]`, `[refactor]`, `[test]`, or `[docs]`.
+  - Put it on its own final line in this format: `Commit message: [{type}] {sub-title} - {message}` (for example, `[feat] modular clothing - ...` or `[fix] cloth dynamics - ...`).
+  - Choose an appropriate `{type}` such as `feat`, `fix`, `asset`, `config`, `refactor`, `test`, `chore`, or `docs`.
+  - Set `{sub-title}` to the owning system, feature, or module so reviewers can quickly grasp where the changes belong, rather than strictly matching the modified script or library scope when cross-module compatibility changes serve another feature (for example, updating cloth dynamics scripts to reference a new modular mesh still belongs under `modular clothing`).
   - The message must summarize only the changes made in that turn and must not imply that a git commit was created.
   - If no files were modified, omit the commit message.

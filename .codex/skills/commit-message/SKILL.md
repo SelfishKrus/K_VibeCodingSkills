@@ -37,11 +37,12 @@ Generate an integrated commit subject plus a compact per-module/file body from s
 6. Generate one commit message with a subject and body.
 
    Subject:
-   - Format: `[prefix] concise integrated summary`.
+   - Format: `[{type}] {sub-title} - {message}` (for example, `[feat] modular clothing - ...` or `[fix] cloth dynamics - ...`).
    - Keep under 72 characters when possible.
    - Capture the shared purpose of the selected changes.
-   - Choose the prefix from the primary intent, not from file count.
-   - Prefer specific verbs such as `Persist`, `Generate`, `Overwrite`, `Remove`, `Validate`, `Compact`, `Save`, or `Refine`.
+   - Choose `{type}` (such as `feat`, `fix`, `asset`, `config`, `refactor`, `test`, `chore`, or `docs`) from the primary intent, not from file count.
+   - Set `{sub-title}` to the owning system, feature, or module so reviewers can quickly grasp where the changes belong. Do not bind `{sub-title}` strictly to the modified script or library scope when cross-module edits exist for compatibility (for example, updating cloth dynamics scripts to reference a new modular mesh still belongs under `modular clothing`).
+   - In `{message}`, prefer specific verbs such as `Persist`, `Generate`, `Overwrite`, `Remove`, `Validate`, `Compact`, `Save`, or `Refine`.
    - Avoid vague verbs such as `Update`, `Change`, `Improve`, or `Adjust` unless no clearer verb fits.
 
    Body:
@@ -57,7 +58,7 @@ Generate an integrated commit subject plus a compact per-module/file body from s
 
 8. Only if the user explicitly answers `y`:
    - Run `git add -- <files>`.
-   - Run `git commit -m "[prefix] concise integrated summary" -m "<body bullets>"`.
+   - Run `git commit -m "[{type}] {sub-title} - {message}" -m "<body bullets>"`.
    - Run `git rev-parse --short HEAD`.
    - Report the local commit hash and say that nothing was pushed.
 
@@ -86,7 +87,7 @@ Summary:
 - <change>
 
 Commit message:
-[prefix] concise integrated summary
+[{type}] {sub-title} - {message}
 
 - <ModuleNameOrFileName>: <what changed and why/result>.
 - <ModuleNameOrFileName>: <what changed and why/result>.

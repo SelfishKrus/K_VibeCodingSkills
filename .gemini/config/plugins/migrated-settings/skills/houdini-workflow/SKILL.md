@@ -16,7 +16,7 @@ Follow the active global and project approval boundaries before changing files o
 
 - Before modifying a `.hip`, `.hiplc`, or `.hipnc` scene, inspect its Git status.
 - If the target scene is already modified, disclose in the pre-execution approval summary that its existing binary state will be captured in a local baseline commit.
-- After approval and before editing the scene, stage only the affected pre-existing Houdini scene files and commit them with `[chore] checkpoint pre-existing Houdini scene changes`.
+- After approval and before editing the scene, stage only the affected pre-existing Houdini scene files and commit them with `[chore] houdini - checkpoint pre-existing scene changes`.
 - If task changes are already mixed into a previously modified Houdini binary and separation is impossible, commit the entire affected binary in the task commit and clearly disclose the mixed content. Do not skip it solely because it contains pre-existing binary changes.
 - Never include unrelated files. A checkpoint or mixed-binary commit never authorizes pushing or publishing.
 

@@ -35,3 +35,7 @@
 !/.gemini/config/plugins/migrated-settings/plugin.json
 !/.gemini/config/plugins/migrated-settings/rules/
 !/.gemini/config/plugins/migrated-settings/skills/
+!/.gemini/skills/
+!/.gemini/commands/
+/.gemini/commands/*
+!/.gemini/commands/notion-log.toml

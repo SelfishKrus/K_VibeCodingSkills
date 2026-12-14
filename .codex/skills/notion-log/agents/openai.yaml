@@ -1,0 +1,7 @@
+interface:
+  display_name: "Notion Log Tracker"
+  short_description: "Track AI task progress visually in Notion Log"
+  default_prompt: "Use $notion-log to create or update the visual Notion Log page for this task."
+
+policy:
+  allow_implicit_invocation: true

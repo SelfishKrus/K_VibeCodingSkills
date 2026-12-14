@@ -1,0 +1,6 @@
+description = "Create or update a visual Notion Log task page for this conversation"
+prompt = """
+Activate and follow the `notion-log` skill to create or update this conversation's single visual entry in Notion `Log` (`3ff4e944-a369-497b-a513-8bbcf514ba79`, data source `collection://c31d884a-5ac6-4447-8548-6f421a0bc2bb`) with `Creator = "AI · Gemini"`, today's `Date`, `Main Branch`, `Submodule Branches`, diagram/image-led body, and prose folded into toggles.
+
+Task / arguments: {{args}}
+"""

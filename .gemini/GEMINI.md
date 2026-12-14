@@ -10,6 +10,13 @@
 - Reuse the project's input definitions, templates, rendering code, and validation. Make persistent changes in those sources, then regenerate the output. Preserve approved presentation, evidence, storage, and export conventions unless the requested change requires otherwise.
 - Validate required data, referenced assets, and applicable interactions through the report's intended runtime, and state any verification that could not be completed.
 
+## Notion Log task tracking
+
+- Activate the `notion-log` skill whenever a prompt includes `#nlog`, `$notion-log`, or `/notion-log`, or when the user asks to track, log, or update the task in Notion `Log` (`3ff4e944-a369-497b-a513-8bbcf514ba79`). Strip `#nlog`, `$notion-log`, or `/notion-log` when presenting the `Writing assistance` rewrite.
+- Keep each tracked task in a single `Log` page (`collection://c31d884a-5ac6-4447-8548-6f421a0bc2bb`) dated to the current local day for Calendar preview; never use legacy multi-database `Tasks`/`Projects` pages or child `Result` subpages.
+- Save metadata strictly in Notion Properties (`Content` prefixed with `[AI] ` for AI-created pages, `Creator` set to `AI · Antigravity`, `AI · Gemini`, `AI · Codex`, or `Human`, `Date`, `Status`, `Emergency`, `Model`, `Chat ID`, `Project`, `Main Branch`, `Submodule Branches`, and `Summary`) without repeating those fields in the page body.
+- Keep the page body diagram- and image-led above the fold (with Mermaid blocks displayed as diagram-only `Preview` or uploaded SVG/images) and fold prose details into collapsed toggles. Once triggered in a conversation, update the same `Log` page at material checkpoints and task completion (`Done` or `Suspended`); do not create Notion pages in untriggered chats.
+
 ## Implementation
 
 - Make the smallest safe, localized change that fully satisfies the request. Preserve existing behavior, architecture, public APIs, data formats, workflows, and visual design unless the request requires otherwise.

@@ -64,6 +64,10 @@
 
 - Prevent timeline scrubbing from unnecessarily recooking or rebaking branches whose outputs should be time-independent. Remove unintended time dependencies and, where appropriate, use a Time Shift with an explicit constant frame or a validated cache to isolate static work before expensive processing. Preserve intentional animation and simulation dependencies. Verify by scrubbing across frames that static work is not repeated and time-dependent outputs still update correctly; report when this cannot be verified.
 
+## Unity Editor scripts
+
+- Place Unity Editor scripts under an Editor-only assembly definition (`.asmdef` with `includePlatforms` limited to `Editor`) so they are excluded from shipped packages and runtime builds; otherwise, wrap all Editor-specific code and `UnityEditor` references in `#if UNITY_EDITOR` ... `#endif`.
+
 ## Local Git commits
 
 - After an approved task changes files or software state in a Git repository, inspect status and diffs, stage only task-specific files or separable hunks, and create a local commit before the final response.

@@ -71,6 +71,9 @@
 
 ## Final reporting
 
-- After completing each task, explain the causes of the issue or the reason for the work, and describe how you resolved it or completed the task.
-- End every completed task with a `Changed files` section listing each added, modified, renamed, or deleted path and its purpose. Write `Changed files: none` when applicable.
+- Structure every task-completion summary using progressive disclosure so the main takeaway is clear in seconds and technical depth is optional:
+  - **Top-level sections (`##`) — plain-language narrative**: Follow a human reasoning thread (`## Summary` or `## Cause & Solution`, then `## Verification`). Explain what was wrong or needed, why it happened, how the approach solves it, and the verified outcome in plain language. Keep raw data, parameter dumps, and full API signatures out of this layer; mention at most the owning module or concept name.
+  - **Deeper subheadings (`###` / `####`) — technical drill-down**: Place concrete implementation mechanics—API interfaces, function signatures, data structures, edge cases, and test commands/outputs—under topic-specific `###` subheadings beneath the relevant `##` section so readers only dig in when interested. Omit `###` layers for trivial changes where no deep technical detail exists.
+  - **Scannable formatting**: Use descriptive headings and short bullet points rather than dense paragraphs. Lead each section or bullet with the conclusion before the supporting detail.
+- End every completed task with a `## Changed files` section listing each added, modified, renamed, or deleted path and its plain-language purpose. Write `Changed files: none` when applicable.
 - When files changed, finish with `Local Git commit: <short-hash> — <result>; files: <paths>` and, on the final line, `Commit message: [{type}] {sub-title} - {message}`.

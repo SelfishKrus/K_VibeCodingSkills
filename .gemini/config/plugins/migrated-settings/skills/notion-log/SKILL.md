@@ -1,6 +1,6 @@
 ---
 name: notion-log
-description: Create and maintain visual, diagram- and image-led AI task progress pages in the Notion Log database (3ff4e944-a369-497b-a513-8bbcf514ba79). Activate whenever the user includes #nlog, $notion-log, or /notion-log, or asks to log, track, or update task progress in Notion Log.
+description: "Create and maintain visual, diagram- and image-led AI task progress pages in the Notion Log database (3ff4e944-a369-497b-a513-8bbcf514ba79). Activate whenever the user includes #nlog, $notion-log, or /notion-log, or asks to log, track, or update task progress in Notion Log."
 ---
 
 # Notion Log Task Tracker

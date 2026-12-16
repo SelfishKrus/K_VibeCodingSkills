@@ -11,6 +11,10 @@
 - **Notion Log**: Activate `notion-log` only when the prompt includes `#nlog`, `$notion-log`, or `/notion-log`, or when the user explicitly asks to log, track, or update the task in Notion `Log` (`3ff4e944-a369-497b-a513-8bbcf514ba79`). Once triggered in a chat, keep that single `Log` page updated at material checkpoints and completion; never create Notion pages in untriggered chats.
 - **Houdini & Unity C#**: Activate `houdini-workflow` for Houdini scenes, HDAs, VEX, wiring, layout, time dependencies, `hython` crash recovery, and binary Git checkpoints; activate `unity-csharp-guidelines` for Unity C# and Editor/runtime `.asmdef` or `#if UNITY_EDITOR` separation.
 
+## MCP target verification
+
+- Before using any local or port-based MCP server, check the connected instance's active project directory (or loaded scene/file path) and confirm it matches the target project, because multiple projects may share the same port. If it points to another project, stop and report the mismatch (or switch instances) before trusting or modifying its state.
+
 ## Architecture, implementation & upstream root-cause fixes
 
 - Fix every defect at its authoritative upstream source—the earliest stage, producer, schema, generator, or definition owning the broken state or contract—rather than compensating in downstream consumers or patching generated/derived outputs. Upstream ownership takes precedence over minimizing local diff size.

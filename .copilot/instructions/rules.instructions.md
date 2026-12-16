@@ -12,6 +12,10 @@ applyTo: "**"
   - Keep `Side Effects` to 1-2 concise sentences describing behavior changes, risks, or "None expected."
   - Do not modify files until I explicitly confirm with `y`.
 
+- MCP Target Verification
+  - Before using any local or port-based MCP server, check the connected instance's active project directory (or loaded scene/file path) and confirm it matches the target project, because multiple projects may share the same port.
+  - If the connected MCP instance points to another project, stop and report the mismatch (or switch instances) before trusting or modifying its state.
+
 - C# Naming Conventions
   - PascalCase: Classes, Structs, Enums, Methods, and Public/Protected fields.
   - camelCase: Local variables and method parameters.

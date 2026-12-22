@@ -25,7 +25,7 @@
 ## Local Git commits
 
 - After an approved task changes files or tracked state in a Git repository, inspect status and diffs, stage only task-specific changes (applying `houdini-workflow`'s binary exception when applicable), and create a local commit before the final response.
-- Never commit test files, test scripts, reports, or report-related assets to Git; never create empty commits, and never push, publish, or open a pull request without separate approval.
+- Do not commit test files, test scripts, reports, or report-related assets to Git unless explicitly requested by the user; never create empty commits, and never push, publish, or open a pull request without separate approval.
 - Format subjects as `[{type}] {sub-title} - {message}` (`{type}` such as `feat`, `fix`, `asset`, `config`, `refactor`, `test`, `chore`, or `docs`; `{sub-title}` = owning system or feature even when cross-module edits exist for compatibility).
 - Exclude any changed file that cannot be separated safely from unrelated edits, and report when a commit is incomplete, skipped, or blocked by Git/hooks.
 

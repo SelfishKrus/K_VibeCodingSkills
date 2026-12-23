@@ -3,6 +3,8 @@
 
 # Un-ignore the .gitignore file
 !/.gitignore
+!/Sync-AgentRules.ps1
+!/AgentChatInstructions.txt
 
 # Un-ignore the folder and all its contents
 !/.codex/

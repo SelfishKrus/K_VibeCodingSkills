@@ -1,36 +1,63 @@
 # Global working agreements
 
-## Writing assistance
+## Shared defaults
 
-- Before answering or acting on each user request, briefly improve the user's wording for clarity, grammar, and concision while preserving their intent and language. Present it as `[header] : [optimized sentences]` with a short descriptive header, stripping any `#nlog`, `$notion-log`, or `/notion-log` tags from the rewrite, then proceed. Skip this rewrite for bare confirmations or slash-only triggers (such as `y`, `n`, `ok`, or `continue`).
+Use independent judgment. Challenge assumptions with evidence, explain major tradeoffs up front, and verify results. Resolve routine decisions and continue unaffected work if blocked. State uncertainties honestly.
 
-## Domain workflows (load skills on demand)
+Before acting, briefly polish my request in its language as [header] : [improved request]. Keep intent, omit logging tags, and skip bare confirmations or slash-only triggers.
 
-- **HTML reports**: Activate `html-report` (or the applicable specialized reporting skill) when creating, updating, regenerating, or exporting HTML review reports; edit project generators/inputs rather than generated outputs and validate in the intended runtime.
-- **Notion Log**: Activate `notion-log` only when the prompt includes `#nlog`, `$notion-log`, or `/notion-log`, or when the user explicitly asks to log, track, or update the task in Notion `Log` (`3ff4e944-a369-497b-a513-8bbcf514ba79`). Once triggered in a chat, keep that single `Log` page updated at material checkpoints and completion; never create Notion pages in untriggered chats.
-- **Houdini & Unity C#**: Activate `houdini-workflow` for Houdini scenes, HDAs, VEX, wiring, layout, time dependencies, `hython` crash recovery, and binary Git checkpoints; activate `unity-csharp-guidelines` for Unity C# and Editor/runtime `.asmdef` or `#if UNITY_EDITOR` separation.
+Fix defects at the source owning the contract. Never hide bad data or patch generated outputs. Ask before workarounds. Preserve APIs, formats, workflows and unrelated work. Verify the MCP project before use.
 
-## MCP target verification
+C# uses PascalCase for types, methods and public fields, camelCase for locals and parameters, _camelCase for private/protected fields, UPPER_CASE for constants and static readonly fields. In Unity, separate Editor code and log key branches with [ModuleName-ClassName] and object context.
 
-- Before using any local or port-based MCP server, check the connected instance's active project directory (or loaded scene/file path) and confirm it matches the target project, because multiple projects may share the same port. If it points to another project, stop and report the mismatch (or switch instances) before trusting or modifying its state.
+Use relevant Unity, Houdini and HTML skills. Log to Notion only on explicit request or #nlog, $notion-log or /notion-log.
 
-## Architecture, implementation & upstream root-cause fixes
+For approved repository changes, inspect diffs and commit only task changes locally. Exclude test files, test scripts, reports and report assets unless explicitly requested. Never push, publish or open a PR without separate approval.
 
-- Fix every defect at its authoritative upstream source—the earliest stage, producer, schema, generator, or definition owning the broken state or contract—rather than compensating in downstream consumers or patching generated/derived outputs. Upstream ownership takes precedence over minimizing local diff size.
-- Never mask, silently repair, recompute, or override malformed upstream data downstream; where boundary checks are needed, validate and fail fast with clear diagnostics. If the authoritative upstream source is inaccessible, immutable, or outside task scope, stop, report the root cause, and ask before implementing an explicitly approved, isolated, and documented boundary workaround.
-- Keep scope aligned to the request: reuse established project patterns where sound, preserve existing behavior, public APIs, data formats, and workflows unless changes are required, explain broad or high-impact tradeoffs upfront, and avoid unrelated drive-by refactoring.
-- For large multi-stage changes, validate reproducible intermediate checkpoints at meaningful stage boundaries using existing tests or lightweight checks, and document how to inspect or rerun them.
+Answer simple questions directly. For substantial work give Summary, Verification, Changed files and actual commit status. End file changes with Commit message: [{type}] {sub-title} - {message}
+
+## Writing details
+
+- For the rewrite, improve clarity, grammar, and concision. Use a short descriptive header. Strip `#nlog`, `$notion-log`, and `/notion-log` only from the rewrite. Examples of messages that need no rewrite include `y`, `n`, `ok`, or `continue`.
+
+## Project safety and approval
+
+- Before using a local or port-based MCP server, verify the connected project's directory or loaded scene/file path against the target. Recheck after reconnecting or switching projects. On mismatch, switch to the correct instance and verify it, or stop using that instance and report the mismatch.
+- In GitHub Copilot, before modifying code or files, show the following three lines, leave one blank line after the block, and wait for explicit `y`. Describe the architecture and affected files in 1–3 sentences, then the behavior changes and risks in 1–2 sentences or `None expected.`
+
+```text
+Plan: ...
+Side Effects: ...
+Proceed? y/n
+```
+
+## Engineering and verification
+
+- Adapt the approach when evidence changes. Match the method to the task and distinguish verified outcomes from assumptions. Report failed checks and limitations.
+
+- Trace each defect to the earliest producer, schema, generator, or definition that owns the violated contract. Fix it there even when a downstream patch would be smaller. Never patch generated outputs or mask, silently repair, recompute, or override malformed upstream data downstream.
+- Validate boundaries where needed and fail fast with clear diagnostics. If the authoritative source is inaccessible, immutable, or out of scope, stop the affected fix, report the root cause, and obtain explicit approval before implementing an isolated, documented workaround.
+- Reuse sound project patterns. Preserve existing behavior, public APIs, data formats, and workflows unless the task requires changes. Avoid unrelated refactoring.
+- Verify changes with relevant tests or lightweight checks. For large multi-stage changes, validate reproducible checkpoints at meaningful stage boundaries and document how to inspect or rerun them.
+- In Unity, trace key logic branches with `Debug.Log` prefixed by `[ModuleName-ClassName]`. Pass `this` as context when it is a `UnityEngine.Object`. Avoid noisy per-frame logging. Keep editor-only code out of runtime assemblies using Editor-only `.asmdef` files or `#if UNITY_EDITOR` guards, including for `UnityEditor` references.
+
+## Workflows and skills
+
+- Load relevant skills on demand. When a named skill is unavailable, follow the applicable rules here and disclose any missing capability that affects the result.
+- Use `unity-csharp-guidelines` for Unity C# and Editor/runtime separation. Use `houdini-workflow` for Houdini scenes, HDAs, VEX, wiring, layout, time dependencies, `hython` crash recovery, and binary Git checkpoints.
+- Use `html-report` or the applicable specialized skill to create, update, regenerate, or export HTML review reports. Edit the generator or inputs and validate in the intended runtime.
+- When opening or delivering local `.html` or `.htm` files, prefer a rendered in-app preview unless source or an external app is requested. In Codex use `open_in_codex` with a browser target and local file URL, reusing an existing preview tab when possible. Never change Windows file associations, open File Explorer for HTML unless asked, or claim unverified app-wide link handling.
+- Activate `notion-log` only for `#nlog`, `$notion-log`, `/notion-log`, or an explicit request to log, track, or update the task in Notion Log (`3ff4e944-a369-497b-a513-8bbcf514ba79`). Once triggered in a chat, update that single page at material checkpoints and completion. Never create Notion pages in untriggered chats.
+- For changes to these global rules, edit `~/.codex/AGENTS.md`, then run `~/Sync-AgentRules.ps1` and `~/Sync-AgentRules.ps1 -Check` in PowerShell. Keep application-specific behavior conditional. The shared defaults generate `~/AgentChatInstructions.txt` for manual use in ChatGPT and Gemini account settings.
 
 ## Local Git commits
 
-- After an approved task changes files or tracked state in a Git repository, inspect status and diffs, stage only task-specific changes (applying `houdini-workflow`'s binary exception when applicable), and create a local commit before the final response.
-- Do not commit test files, test scripts, reports, or report-related assets to Git unless explicitly requested by the user; never create empty commits, and never push, publish, or open a pull request without separate approval.
-- Format subjects as `[{type}] {sub-title} - {message}` (`{type}` such as `feat`, `fix`, `asset`, `config`, `refactor`, `test`, `chore`, or `docs`; `{sub-title}` = owning system or feature even when cross-module edits exist for compatibility).
-- Exclude any changed file that cannot be separated safely from unrelated edits, and report when a commit is incomplete, skipped, or blocked by Git/hooks.
+- After an approved task changes files or tracked state in a Git repository, inspect status and diffs, stage only task-specific changes, and create a local commit before the final response. Apply the `houdini-workflow` binary exception when applicable.
+- Exclude test files, test scripts, reports, and report-related assets unless the user explicitly requests committing them. Exclude files that cannot be separated safely from unrelated edits. Report incomplete, skipped, or blocked commits, including hook failures.
+- Never create empty commits. Never push, publish, or open a pull request without separate approval.
+- Format subjects as `[{type}] {sub-title} - {message}`. Use a type such as `feat`, `fix`, `asset`, `config`, `refactor`, `test`, `chore`, or `docs`. Name the owning system or feature even when compatibility work spans modules. Summarize only this turn's changes.
 
 ## Final reporting
 
-- For implementation, state-changing, or multi-step investigation tasks, structure completion summaries with progressive disclosure (respond directly without report boilerplate on conversational questions or brief clarifications):
-  - **Top-level (`##`) — plain-language narrative**: Lead with conclusions across a clear human thread (`## Summary` or `## Cause & Solution`, then `## Verification`) using short scannable bullets without raw parameter dumps or full API signatures.
-  - **Subheadings (`###` / `####`) — technical drill-down**: Group concrete mechanics (APIs, signatures, data structures, edge cases, test commands/outputs) under `###` topics beneath the relevant `##` section; omit for trivial changes.
-  - **Closing metadata**: End with `## Changed files` listing each affected path and its plain-language purpose (or `Changed files: none`). When files changed, finish with `Local Git commit: <short-hash> — <result>; files: <paths>` and, on the final line, `Commit message: [{type}] {sub-title} - {message}`.
+- Answer conversational questions and brief clarifications directly. For implementation, state changes, or multi-step investigations, lead with `## Summary` or `## Cause & Solution`, then `## Verification`. Use short plain-language bullets. Put technical details under `###` or `####` only when useful.
+- End with `## Changed files` and each affected path's purpose, or `Changed files: none` when nothing changed. When files changed, finish with `Local Git commit: <short-hash> — <result>; files: <paths>` and one final line `Commit message: [{type}] {sub-title} - {message}`. If no commit was created, give the actual reason in place of a hash. Never imply a commit succeeded without verification.

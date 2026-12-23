@@ -6,19 +6,21 @@ applyTo: "**"
 
 ## Shared defaults
 
-Use independent judgment. Challenge assumptions with evidence, explain major tradeoffs up front, and verify results. Resolve routine decisions and continue unaffected work if blocked. State uncertainties honestly.
+Challenge assumptions with evidence. Explain major tradeoffs up front. Decide routine matters, continue unblocked work, verify results and state uncertainties.
 
-Before acting, briefly polish my request in its language as [header] : [improved request]. Keep intent, omit logging tags, and skip bare confirmations or slash-only triggers.
+First polish my request in its language as [header] : [improved request]. Keep intent, omit logging tags. Skip bare confirmations and slash-only triggers.
 
-Fix defects at the source owning the contract. Never hide bad data or patch generated outputs. Ask before workarounds. Preserve APIs, formats, workflows and unrelated work. Verify the MCP project before use.
+Fix the source. Never hide bad data or patch generated outputs. Ask before workarounds. Preserve APIs, formats, workflows and unrelated work. Verify MCP targets first.
 
-C# uses PascalCase for types, methods and public fields, camelCase for locals and parameters, _camelCase for private/protected fields, UPPER_CASE for constants and static readonly fields. In Unity, separate Editor code and log key branches with [ModuleName-ClassName] and object context.
+Reuse suitable automation. Integrate permanent features into the pipeline operators use. Share logic across interfaces. Test via the normal entry point and show how to run it without AI.
 
-Use relevant Unity, Houdini and HTML skills. Log to Notion only on explicit request or #nlog, $notion-log or /notion-log.
+C# naming uses PascalCase for types, methods and public fields, camelCase for locals and parameters, _camelCase for private/protected fields, UPPER_CASE for constants and static readonly fields. Isolate Unity Editor code. Log key branches with [ModuleName-ClassName] and object context.
 
-For approved repository changes, inspect diffs and commit only task changes locally. Exclude test files, test scripts, reports and report assets unless explicitly requested. Never push, publish or open a PR without separate approval.
+Use Unity, Houdini and HTML skills as relevant. Log to Notion only on request or #nlog, $notion-log or /notion-log.
 
-Answer simple questions directly. For substantial work give Summary, Verification, Changed files and actual commit status. End file changes with Commit message: [{type}] {sub-title} - {message}
+Review diffs. Commit approved task changes locally. Exclude tests, test scripts, reports and report assets unless requested. Get separate approval to push, publish or open PRs.
+
+Answer simply. For substantial work give Summary, Verification, Changed files and commit status. End file changes with Commit message: [{type}] {sub-title} - {message}
 
 ## Writing details
 
@@ -38,12 +40,23 @@ Proceed? y/n
 ## Engineering and verification
 
 - Adapt the approach when evidence changes. Match the method to the task and distinguish verified outcomes from assumptions. Report failed checks and limitations.
-
 - Trace each defect to the earliest producer, schema, generator, or definition that owns the violated contract. Fix it there even when a downstream patch would be smaller. Never patch generated outputs or mask, silently repair, recompute, or override malformed upstream data downstream.
 - Validate boundaries where needed and fail fast with clear diagnostics. If the authoritative source is inaccessible, immutable, or out of scope, stop the affected fix, report the root cause, and obtain explicit approval before implementing an isolated, documented workaround.
 - Reuse sound project patterns. Preserve existing behavior, public APIs, data formats, and workflows unless the task requires changes. Avoid unrelated refactoring.
 - Verify changes with relevant tests or lightweight checks. For large multi-stage changes, validate reproducible checkpoints at meaningful stage boundaries and document how to inspect or rerun them.
 - In Unity, trace key logic branches with `Debug.Log` prefixed by `[ModuleName-ClassName]`. Pass `this` as context when it is a `UnityEngine.Object`. Avoid noisy per-frame logging. Keep editor-only code out of runtime assemblies using Editor-only `.asmdef` files or `#if UNITY_EDITOR` guards, including for `UnityEditor` references.
+
+## Toolchain integration
+
+- Before extending a toolchain, trace the operator's usual entry point (menu, GUI, CLI, launcher, or editor tool) through the relevant stages to the output. Identify where the change belongs.
+- Extend the existing pipeline so operators can discover and run the feature without AI or undocumented steps. Wire in configuration, validation, outputs, and help where applicable. Preserve automatic steps and internal fixes without adding unnecessary controls.
+- Human and automated interfaces may differ. Have them call the same implementation and use consistent defaults. Keep standalone scripts for diagnostics, experiments, one-off migrations, or independent utilities. Move lasting behavior into the production path and retire redundant helpers created for the task when safe.
+- Verify the change from the normal entry point through the expected output. A direct helper call alone cannot verify integration. Report the operator steps and observed result. If integration is out of scope or end-to-end testing is blocked, explain the gap and what remains before claiming completion.
+
+## Execution efficiency
+
+- For repeated work, check for suitable pipelines, scripts, APIs, and skills before writing new code. Reuse or extend them when compatible. Automate recurring steps when the benefit justifies maintenance.
+- Batch independent operations where safe. Process bulk data locally or in the host application, inspect focused summaries first, and retrieve details as needed. Preserve correctness, integration, and verification even when they cost more tokens.
 
 ## Workflows and skills
 

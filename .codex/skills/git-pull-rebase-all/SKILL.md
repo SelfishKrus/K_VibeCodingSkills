@@ -1,0 +1,15 @@
+---
+name: git-pull-rebase-all
+description: Fetch and pull with rebase across a Git repository and all recursive submodules. Use when asked to sync all modules or update a checkout and its submodules from their respective remotes.
+---
+
+# Git pull with rebase across modules
+
+Use the requested checkout or the current repository root. Include the root and every recursive Git submodule by default. Honor explicit scope. Only run updates when the user requests a sync.
+
+1. Record the root with `git rev-parse --show-toplevel`. Inventory with `git submodule status --recursive` and `git submodule foreach --quiet --recursive 'git rev-parse --show-toplevel'`. Keep paths with spaces intact. A leading + means a different checked-out commit. Record it separately from file edits. Flag uninitialized modules (-), conflicts (U), and enumeration errors. Never initialize, switch branches or reset to recorded commits implicitly.
+2. In each repository use `git -C "<path>"` for every command. Record HEAD and current branch. Read `branch.<branch>.remote` and `branch.<branch>.merge` via `git config --get-all`. Require one named remote and one remote branch for a pull. Local and remote branch names may differ. Never guess origin, master or the parent's upstream.
+3. Fetch each configured upstream remote with `git fetch --no-recurse-submodules <remote>`. For detached HEAD or missing tracking, fetch the sole named remote if unambiguous and report fetch-only. Skip pulls on fetch failure or unresolved tracking. Verify `git rev-parse --verify '@{upstream}'` and record `git rev-list --left-right --count 'HEAD...@{upstream}'` (ahead, behind).
+4. Pull parents before children. After each parent update, refresh the inventory and tracking information, fetch newly discovered or changed targets and avoid removed paths. Before each pull check `git status --porcelain=v1 --ignore-submodules=all --untracked-files=normal`, conflicts including gitlinks via `git ls-files -u`, staged gitlinks via `git diff --cached --ignore-submodules=none --name-only`, and ongoing Git operations via `git rev-parse --git-path` for rebase-merge, rebase-apply, MERGE_HEAD, CHERRY_PICK_HEAD, REVERT_HEAD and sequencer. Skip dirty or busy repositories and continue independent eligible modules. Inspect parent changes involving module removal, relocation or replacement before pulling and pause affected paths if local work could be displaced.
+5. Run `git -c rebase.updateRefs=false pull --rebase --no-autostash --no-recurse-submodules` in each eligible repository using its configured upstream. On conflict stop further pulls, preserve the operation and list conflicted paths. Never stash, discard edits, auto-resolve, stage or commit submodule pointers, or push as part of this workflow.
+6. Recheck HEAD, ahead/behind counts, working trees and recursive submodule status. Report each path, branch, upstream, old/new short SHA and result. Call out remaining behind counts, changed gitlinks, skipped paths and actionable blockers. Distinguish partial completion from full success.

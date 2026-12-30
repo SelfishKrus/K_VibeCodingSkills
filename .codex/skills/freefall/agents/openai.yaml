@@ -1,0 +1,4 @@
+interface:
+  display_name: "Freefall"
+  short_description: "Control Windows apps with the Freefall desktop agent"
+  default_prompt: "Use $freefall to open RenderDoc and show its About dialog."

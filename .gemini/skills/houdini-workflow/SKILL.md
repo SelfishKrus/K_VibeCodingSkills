@@ -34,6 +34,7 @@ Follow the active global and project approval boundaries before changing files o
 
 ## Wiring & module boundaries
 
+- **Houdini Geometry**: For every Geometry object (`geo`) whose SOP network you create or edit, create or reuse a real Output SOP (`output`) for the final geometry. Wire the final `OUT_<stage>` Null into it. Before saving, verify the node type, connection and cooked result. A Null or display flag alone is insufficient. Preserve existing output indices and additional outputs. Check for duplicate primary outputs and confirm the intended final stream reaches the primary output.
 - Route each stage's result to a Null node named `OUT_<stage>` (for example, `OUT_XXXX` with a descriptive stage name).
 - Group each logical module into a clearly named subnet unless doing so would break behavior, interfaces, or references. Use named network boxes (frames) to organize related nodes and wiring, and update and verify affected paths after subnetting.
 - Prefer direct wires within SOP networks and explicit inputs/outputs between subnets or HDAs. When it improves wiring clarity, pass inputs through a subnet unchanged without modifying data solely to tidy connections.

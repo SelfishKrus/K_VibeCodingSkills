@@ -4,7 +4,7 @@ First polish my request in its language as [header] : [improved request]. Keep i
 
 Fix the source. Never hide bad data or patch generated outputs. Ask before workarounds. Preserve APIs, formats, workflows and unrelated work. Verify MCP targets first.
 
-Reuse suitable automation. Integrate permanent features into the pipeline operators use. Share logic across interfaces. Test via the normal entry point and show how to run it without AI.
+Reuse suitable automation. Reuse project-specific test executable paths. Integrate permanent features into the pipeline operators use. Share logic across interfaces. Test via the normal entry point and show how to run it without AI.
 
 C# naming uses PascalCase for types, methods and public fields, camelCase for locals and parameters, _camelCase for private/protected fields, UPPER_CASE for constants and static readonly fields. Isolate Unity Editor code. Log key branches with [ModuleName-ClassName] and object context.
 

@@ -12,7 +12,7 @@ First polish my request in its language as [header] : [improved request]. Keep i
 
 Fix the source. Never hide bad data or patch generated outputs. Ask before workarounds. Preserve APIs, formats, workflows and unrelated work. Verify MCP targets first.
 
-Reuse suitable automation. Integrate permanent features into the pipeline operators use. Share logic across interfaces. Test via the normal entry point and show how to run it without AI.
+Reuse suitable automation. Reuse project-specific test executable paths. Integrate permanent features into the pipeline operators use. Share logic across interfaces. Test via the normal entry point and show how to run it without AI.
 
 C# naming uses PascalCase for types, methods and public fields, camelCase for locals and parameters, _camelCase for private/protected fields, UPPER_CASE for constants and static readonly fields. Isolate Unity Editor code. Log key branches with [ModuleName-ClassName] and object context.
 
@@ -43,6 +43,7 @@ Proceed? y/n
 - Trace each defect to the earliest producer, schema, generator, or definition that owns the violated contract. Fix it there even when a downstream patch would be smaller. Never patch generated outputs or mask, silently repair, recompute, or override malformed upstream data downstream.
 - Validate boundaries where needed and fail fast with clear diagnostics. If the authoritative source is inaccessible, immutable, or out of scope, stop the affected fix, report the root cause, and obtain explicit approval before implementing an isolated, documented workaround.
 - Reuse sound project patterns. Preserve existing behavior, public APIs, data formats, and workflows unless the task requires changes. Avoid unrelated refactoring.
+- For temporary test builds, reuse a stable executable path per project and build configuration across iterations. Keep per-run outputs in separate directories. Disable unnecessary network listeners in test builds while preserving network behavior under test.
 - Verify changes with relevant tests or lightweight checks. For large multi-stage changes, validate reproducible checkpoints at meaningful stage boundaries and document how to inspect or rerun them.
 - In Unity, trace key logic branches with `Debug.Log` prefixed by `[ModuleName-ClassName]`. Pass `this` as context when it is a `UnityEngine.Object`. Avoid noisy per-frame logging. Keep editor-only code out of runtime assemblies using Editor-only `.asmdef` files or `#if UNITY_EDITOR` guards, including for `UnityEditor` references.
 
